@@ -1,0 +1,47 @@
+<div class="sidebar-panel">
+    <div id="scroll-area" [perfectScrollbar] class="navigation-hold" fxLayout="column">
+        <div class="sidebar-hold">
+            <!-- App Logo -->
+            <div class="branding">
+                <img src="assets/images/pegasus/pegasusN2.png" alt="" class="app-logo">
+                <span class="app-logo-text">{{nombreEmpresa}}</span>
+
+                <span style="margin: auto" *ngIf="layoutConf.sidebarStyle !== 'compact'"></span>
+                <div fxHide.lt-md class="sidebar-compact-switch" [ngClass]="{active: layoutConf.sidebarCompactToggle}" (click)="toggleCollapse()" *ngIf="layoutConf.sidebarStyle !== 'compact'"><span></span></div>
+            </div>
+
+            <div style="padding: 10px 0px"></div>
+
+            <!-- Navigation skeleton -->
+            <div *ngIf="loadingMenu" fxLayout="column" fxLayoutGap="3px" style="padding-left: 5px;">
+                <div>
+                    <div class="module_skeleton"></div>
+                    <div class="sub_module_skeleton_container">
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="module_skeleton"></div>
+                    <div class="sub_module_skeleton_container">
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="module_skeleton"></div>
+                    <div class="sub_module_skeleton_container">
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                        <div class="sub_module_skeleton"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <app-sidenav [items]="menuItems" [hasIconMenu]="hasIconTypeMenuItem" [iconMenuTitle]="iconTypeMenuTitle"></app-sidenav>
+        </div>
+    </div>
+</div>

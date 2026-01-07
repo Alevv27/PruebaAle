@@ -1,0 +1,20 @@
+<div fxLayout="column">
+    <mat-toolbar color="primary" style="padding-top: 5px; padding-bottom: 5px; margin-bottom: 10px;">
+        <div fxFlex="100">
+            <h1>{{'Alerta' | translate}}</h1>
+        </div>
+    </mat-toolbar>
+
+    <div fxLayout="column">
+        <p>¿{{'Está seguro de eliminar' | translate}} {{data.payload.razonSocial}}?</p>
+
+        <div fxLayout="row">
+            <div fxFlex="50" dir="ltr">
+                <button mat-raised-button color="primary" (click)="dialogRef.close(true)">{{'Eliminar' | translate}}</button>
+            </div>
+            <div fxFlex="50" dir="rtl">
+                <button mat-button color="warn" (click)="dialogRef.close(false)">{{'Cancelar' | translate}}</button>
+            </div>
+        </div>
+    </div>
+</div>

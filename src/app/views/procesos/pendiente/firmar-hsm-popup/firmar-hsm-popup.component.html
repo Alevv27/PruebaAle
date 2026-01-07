@@ -1,0 +1,87 @@
+<mat-dialog-title>
+    <mat-toolbar fxLayout="row" color="primary">
+        <div fxFlex>
+            <h1>{{data.title | translate}}</h1>
+        </div>
+        <button mat-icon-button mat-sm-button color="white" (click)="close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar>
+</mat-dialog-title>
+
+<div fxLayout="column" style="padding: 10px;">
+    <div *ngIf="cargandoInformacionCertificado" fxLayout="column" fxLayoutGap="5px" fxLayoutAlign="center center">
+        <mat-progress-spinner [mode]="'indeterminate'" [diameter]="50"></mat-progress-spinner>
+        <span>Cargando información de certificado...</span>
+    </div>
+
+    <div *ngIf="!cargandoInformacionCertificado && (origenCertificado == -1 || !certificadoUsuario) && !isApprover" fxLayoutAlign="center center" fxLayout="column" fxLayoutGap="5px">
+        <img src="../../../../../assets/images/iconos/configuraciones.png" height="50px" alt="Configuracion">
+        <span>Es necesario configurar su certificado</span>
+    </div>
+
+    <div *ngIf="!cargandoInformacionCertificado && (origenCertificado == 0 && !isApprover)" fxLayout="column" fxLayoutAlign="center center">
+        <mat-progress-spinner [mode]="'indeterminate'" [diameter]="50"></mat-progress-spinner>
+        <span>Abriendo ventana del Signnet...</span>
+    </div>
+    
+    <div *ngIf="(origenCertificado == 1 && certificadoUsuario) || isApprover" fxLayout="column">
+        <div *ngIf="!isApprover">
+            <p style="width: 100%;font-weight: bold;text-align: center;">
+                {{languages.certificadoFrecuente | translate}}
+            </p>
+
+            <p style="width: 100%;text-align: center;">
+                {{certificadoUsuario}}
+            </p>
+        </div>
+
+        <form fxLayout="column" [formGroup]="firmaFormGroup" (ngSubmit)="enviarPin()">
+            <div fxLayout="column" fxLayoutGap="10px" *ngIf="!isApprover && !isProcess">
+                <div fxLayoutAlign="center center">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{textoCertificado}}</mat-label>
+                        <input matInput name="pin" type="password" [formControl]="firmaFormGroup.controls['pin']"
+                            [placeholder]="textoCertificado">
+                        <mat-error *ngIf="firmaFormGroup.controls['pin'].hasError('required') 
+                            && firmaFormGroup.controls['pin'].touched">{{ requeridLabel }}</mat-error>
+                    </mat-form-field>    
+                </div>
+            </div>
+
+            <div fxLayout="column">
+                <div *ngIf="cargandoTipoAprobacion" fxLayout="row" fxLayoutAlign="center center">
+                    <mat-spinner [mode]="'indeterminate'" [diameter]="30"></mat-spinner> 
+                </div>
+
+                <div *ngIf="!cargandoTipoAprobacion && isProcess && isApprover" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px">
+                    <span style="font-size: 10px;">Se ha enviado un correo con su código OTP: </span>
+                    
+                    <mat-form-field appearance="outline" *ngIf="tipoAprobacion == 1">
+                        <mat-label>Código OTP</mat-label>
+                        <input matInput name="OTP" type="password" [formControl]="firmaFormGroup.controls['pin']"
+                            [placeholder]="OTP">
+                        <mat-error *ngIf="firmaFormGroup.controls['pin'].hasError('required') 
+                            && firmaFormGroup.controls['pin'].touched">{{ requeridLabel }}</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" *ngIf="tipoAprobacion == 1 || !isProcess">
+                    <mat-label>{{languages.motivoFirma | translate}}</mat-label>
+                    <textarea matInput rows="3" [formControl]="firmaFormGroup.controls['motivo']"></textarea>
+                </mat-form-field>
+
+                <div fxLayout="column" fxLayoutAlign="center center">
+                    <mat-checkbox name="aceptarLectura" [formControl]="firmaFormGroup.controls['aceptarLectura']" style="font-size: 10px;" color="primary">
+                        {{languages.aceptoLeerDocumentos | translate}}
+                    </mat-checkbox>
+
+                    <button mat-raised-button color="primary" *ngIf="!isProcess" [disabled]="firmaFormGroup.invalid">{{!isApprover?(languages.firmar | translate):(languages.aprobar | translate)}}</button>
+                    <button mat-raised-button color="primary" *ngIf="isProcess" [disabled]="firmaFormGroup.invalid">{{languages.iniciarProceso | translate}}</button>
+                </div>
+                
+            </div>
+            
+        </form>
+    </div>
+</div>

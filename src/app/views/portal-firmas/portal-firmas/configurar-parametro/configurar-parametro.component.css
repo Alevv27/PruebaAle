@@ -1,0 +1,38 @@
+.mat-form-field-wrapper.ng-tns-c155-8 {
+  padding-bottom: 0em
+}
+
+.titulo {
+  margin-left: -3%;
+  margin-top: -3%;
+  width: 92.8%;
+}
+
+@media (max-width: 450px) {
+
+  .titulo {
+    margin: 0px;
+    font-size: 3.4vw;
+  } 
+  
+  .texto-header{
+    font-size: 85%;
+  }
+}
+
+.mat-dialog-content {
+  max-height: 61vh;
+}
+
+
+.mat-dialog-container.ng-tns-c165-6.ng-trigger.ng-trigger-dialogContainer.ng-star-inserted {
+  width: 54%;
+}
+
+.unfocusable:focus {
+  outline-width: 0;
+}
+
+.marg-b-10 {
+  margin-bottom: 10px; 
+}

@@ -1,0 +1,40 @@
+table {
+    width: 100%;
+  }
+  
+  
+  ::ng-deep.dialog-ver-documento {
+    overflow: hidden;
+  
+  }
+  
+  
+  
+  @media (max-width: 450.98px) {
+  
+  
+    .btnBuscar{
+      min-width: 10%;
+      font-size: 55%;
+    }
+  }
+  
+  .datatable-header-cell{
+    min-width: 10px;
+  }
+  
+  
+  
+  
+  @media (min-width: 451px) and (max-width: 575.98px) {
+  /*   .buscar{
+      min-width: 34%;
+    } */
+  }
+  
+  
+  @media (min-width: 576px) and (max-width: 1500px) {
+  /*   .buscar{
+      min-width: 100%;
+    } */
+  }

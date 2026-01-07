@@ -1,0 +1,41 @@
+<div fxLayout="column" fxLayoutGap="5px">
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px">
+        <h2 style="font-weight: bold; margin-bottom: 0px;">{{languages.documentos | translate}}</h2>
+    </div>
+
+    <div fxLayout="column" fxLayoutGap="10px">    
+        <mat-card class="ml-0 mr-0 p-0">
+            <mat-card-content class="p-0" style="overflow-x: auto;">
+                <table class="default-table" style="width: 100%">
+                    <thead>
+                        <tr>
+                            <th style="font-weight: bold" width="30%">{{languages.headerNombre | translate }}</th>
+                            <th style="font-weight: bold; text-align: center;">{{languages.headerTipoArchivo | translate }}</th>
+                            <th style="font-weight: bold; text-align: center;">{{languages.headerAccion | translate }}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="documents.length; else tableNoData">
+                        <tr *ngFor="let item of documents">
+                            <td style="width: 50%;">{{ item.nombre_documento }}</td>
+                            <td nowrap style="text-align: center;">{{ item.nom_tipo_documento }}</td>
+                            <td nowrap style="text-align: center;">
+                                <button mat-icon-button mat-sm-button color="primary" matTooltip="Descargar"
+                                    (click)="descargarDocumento(item)">
+                                    <mat-icon>download</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    
+                    <ng-template #tableNoData>
+                        <p [ngStyle]="{padding: '0 1.2rem', margin: '10px'}">{{languages.messageNotUploadFile | translate}}</p>
+                    </ng-template>  
+                </table>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div fxLayout="row" fxHide.xs fxFlex fxLayoutAlign="start center" fxLayoutGap="10px" fxLayoutAlign.xs="start center">
+        <button mat-raised-button color="primary" (click)="descargarDocumentosZip()">Descargar Documentos</button>                 
+    </div>
+</div>

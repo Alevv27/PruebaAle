@@ -1,0 +1,22 @@
+<div fxLayout="column">
+  <div>
+    <mat-toolbar color="primary" style="padding-top: 10px; padding-bottom: 10px;">
+      <div fxFlex="100">
+        <h1 matDialogTitle>{{data.titulo | translate}}</h1>
+      </div>
+    </mat-toolbar>
+  </div>
+  
+  <mat-dialog-content class="mat-typography">
+    <h3 matDialogContent>{{data.contenido}}</h3>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions fxLayout="row">
+    <div fxFlex="50">
+      <button mat-raised-button color="primary" (click)="dialogRef.close(true)">{{'Aceptar' | translate}}</button>
+    </div>
+    <div fxFlex="50" dir="rtl">
+      <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{'Cancelar' | translate}}</button>
+    </div>
+  </mat-dialog-actions>
+</div>

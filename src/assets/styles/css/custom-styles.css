@@ -1,0 +1,10 @@
+.white-toolbar {
+    font-weight: bold;
+    padding: 5px;
+    background-color: yellow;
+}
+
+.white-toolbar h2 {
+    font-weight: bold;
+    padding: 5px;
+}

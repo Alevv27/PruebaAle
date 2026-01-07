@@ -1,0 +1,34 @@
+@media (max-width: 450px) {
+    .titulo {
+      margin: 0px;
+      font-size: 3.4vw;
+    } 
+    
+    .texto-header{
+      font-size: 85%;
+    }
+}
+
+.checbox{
+    margin-top: 40px;
+}
+
+.descargar{
+    text-align: center;
+}
+
+.mat-checkbox-layout .mat-checkbox-label {
+    white-space: pre-line !important;
+}
+
+.checkbox-wrapper {
+    white-space: pre-line !important;
+}
+
+@media (max-width: 450.98px) {
+
+  .texto-header{
+      font-size: 70%;
+  }
+
+}

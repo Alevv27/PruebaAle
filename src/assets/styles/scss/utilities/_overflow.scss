@@ -1,0 +1,20 @@
+.custom-scrollable {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+  
+.custom-scrollable::-webkit-scrollbar {
+    width: 5px;
+}
+  
+.custom-scrollable::-webkit-scrollbar-track {
+    background: #b8b8b8c7;
+}
+  
+.custom-scrollable::-webkit-scrollbar-thumb {
+    background: #555555c7; 
+}
+  
+.custom-scrollable::-webkit-scrollbar-thumb:hover {
+    background: #41414185;   
+}

@@ -1,0 +1,163 @@
+<div fxFill *ngIf="cargandoDocumento" fxLayout="column" fxLayoutGap="5px" fxLayoutAlign="center center">
+  <mat-spinner [diameter]="25" [mode]="'indeterminate'" color="primary"></mat-spinner>
+  <span>Cargando documento...</span>
+</div>
+
+<div [style.visibility]="cargandoDocumento ? 'hidden' : 'unset'" fxLayout="row" fxLayoutGap="10px" style="height: -webkit-fill-available;">
+  <!-- Visor pdf -->
+  <div fxFlex fxLayout="row" style="position: relative;">
+    <div fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="3px" style="position: absolute; left: 0px; right: 0px; margin-left: auto; margin-right: auto; width: fit-content; padding: 5px; z-index: 2; border: 1px solid #8080803d; border-radius: 0px 0px 10px 10px;" class="background-primary-30">
+      <input (change)="onChange($event)" type="number" id="num" name="num" value="1" min="1" style="border: none; text-align: right; background: none; width: 30px;"/>
+      <span style="font-size: small; display: none" id="page"></span>
+      <span>de</span>
+      <span style="font-size: small;" id="pageci"></span>
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="center center" style="left: 0px;" class="navigation-absolute">
+      <button mat-icon-button (click)="previousPage()" [disabled]="numPagina == 1" color="primary">
+        <mat-icon>navigate_before</mat-icon>
+      </button>
+    </div>
+
+    <div fxFlex class="area" style="overflow-y: auto;">
+      <div id="pdf_visor" #pdf_visor>
+        <div id="canvas_container">
+          <canvas id="pdf_renderizado" class="pdf_clase"></canvas>
+          <div  *ngFor="let integrante of this.listaIntegrantes; let i=index">
+            <div *ngFor="let firma of integrante.firmas; let j=index">
+              <div *ngIf="verificarConfiguracionFirma(i,j)">
+                <div class="rect move content-inside" ngxDrag
+                  ngxDragPositionStrategy="absolute" ngxDragBoundary="#canvas_container" ngxResize
+                  [ngxResizeMinWidth]="10" [ngxResizeMinHeight]="20" ngxResizeBoundary="#canvas_container"
+                  style="background-color:  rgba(236, 237, 239, 0.470588)" [style.width]="obtenerWi(firma)"
+                  [style.height]="obtenerHe(firma)" [style.top]="obtenerT(firma)" [style.left]="obtenerL(firma)"
+                  [attr.id]="'firma'+i+j" ngxResized="obtenerInfoFirma(i, j)" (click)="obtenerInfoFirma(i,j)" [ngClass]="{'selectedFirmaTarget': selectedFirma == firma}">
+                  <div [ngxResizeHandle]="handleType.TopLeft" data-resize-handle='TopLeft'></div>
+                  <div [ngxResizeHandle]="handleType.Top" data-resize-handle='Top'></div>
+                  <div [ngxResizeHandle]="handleType.TopRight" data-resize-handle='TopRight'></div>
+                  <div [ngxResizeHandle]="handleType.Right" data-resize-handle='Right'></div>
+                  <div [ngxResizeHandle]="handleType.BottomRight" data-resize-handle='BottomRight'></div>
+                  <div [ngxResizeHandle]="handleType.Bottom" data-resize-handle='Bottom'></div>
+                  <div [ngxResizeHandle]="handleType.BottomLeft" data-resize-handle='BottomLeft'></div>
+                  <div [ngxResizeHandle]="handleType.Left" data-resize-handle='Left'></div>
+                  <span>Firma {{firma.nombre_usuario}} {{firma.numero_firma}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span id="page2" style="display: none;"></span><span id="pagecv" style="display: none;"></span>
+      <div class="d-flex justify-content-center">
+        <button style="display: none;" id="prev-page"> </button>
+        <button style="display: none;" id="next-page"></button>
+        <button style="display: none;" id="reload-page"  (click)="reloadPdf()"></button>
+        <button style="display: none;" id="load-page"  (click)="loadPdf()"></button>
+      </div>
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="center center" style="right: 20px;" class="navigation-absolute">
+      <button mat-icon-button (click)="nextPage()" [disabled]="numPagina == totalPages" color="primary">
+        <mat-icon>navigate_next</mat-icon>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Panel de configuracion de firma-->
+  <div fxLayout="column" fxLayoutGap="2px" style="min-width: 320px; max-width: 350px;">
+    <mat-toolbar color="primary" fxLayout="row" fxLayoutGap="10px">
+      <div fxFlex fxLayout="row" fxLayoutAlign="start center">
+        <span>Configurar Firma</span>
+      </div>
+      <button mat-icon-button (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-toolbar>
+    
+    <!-- No integrantes -->
+    <div *ngIf="!listaIntegrantes || listaIntegrantes?.length == 0" fxLayout="column" fxLayoutGap="4px" fxLayoutAlign="center center" style="padding: 
+    30px 0px">
+      <mat-icon>sentiment_dissatisfied</mat-icon>
+      <span>Ningún integrante firmante o vertificador</span>
+    </div>
+
+    <!-- Integrantes -->
+    <div fxFlex fxLayout="column" fxLayoutGap="5px" class="areaFirmas" *ngIf="!!listaIntegrantes && listaIntegrantes?.length > 0" style="padding: 5px 0px;">
+      <!-- Integrante component -->
+      <div *ngFor="let integrante of listaIntegrantes; let i=index">
+        <!-- Integrante header -->
+        <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px" style="padding: 5px; border: 1px solid #c5c5c570; border-radius: 10px 10px 0px 0px; min-width: 300px;">
+          <div fxFlex fxLayout="row" fxLayout="stretch-between center" fxLayoutGap="10px" style="padding: 8px 0px; cursor: pointer;" (click)="expand(integrante)">
+            <mat-icon matBadge="{{ integrante.firmas?.length }}" matBadgeSize="small" matBadgeColor="primary" [matBadgeHidden]="!integrante.firmas || integrante.firmas.length == 0">face</mat-icon>
+            
+            <div fxFlex style="overflow-wrap: anywhere;">
+              <span>{{integrante.nombreCompleto}}</span>
+            </div>
+          </div>
+
+          <div>
+            <button mat-icon-button (click)="ubicacionSelector(i)" color="primary" matTooltip="Agregar posición de firma">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Contenedor de firmas -->
+        <div *ngIf="integrante.firmas?.length > 0 && integrante.expanded" fxLayout="column" fxLayoutGap="10px" style="min-height: 10px; padding-left: 10px; background-color: #e7e7e770;">
+          <!-- Firma component -->
+          <div fxFlex *ngFor="let firma of integrante.firmas; let j=index" style="cursor: pointer;" (click)="selectSignature(firma)" [ngClass]="{'selectedFirmaUser': selectedFirma == firma}">
+            <div fxLayout="row">
+              <div fxLayout="row" fxLayoutAlign="center start" style="padding-top: 5px; padding-right: 5px;">
+                <mat-icon [ngClass]="selectedFirma == firma? 'accent-color':'primary-color'">{{ selectedFirma == firma? 'border_color' : 'edit' }}</mat-icon>
+              </div>
+              <div fxFlex fxLayout="column" fxLayoutGap="5px">
+                <div>
+                  <span style="font-size: 11px; font-weight: bolder;" [ngClass]="selectedFirma == firma? 'accent-color':'primary-color'">{{ firma.nombre_firma }}</span>
+                </div>
+
+                <div *ngIf="totalPages>1"> 
+                    <mat-form-field>
+                      <mat-label>Ubicación</mat-label>
+                      <mat-select [(ngModel)]="firma.ubicacion" (selectionChange)="selectUbicacion(firma)">
+                        <mat-option *ngFor="let u of data.listaUbicaciones" [value]="u.codigo">
+                          {{ u.valor }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+              
+                    <mat-form-field  *ngIf="firma.ubicacion==7" style="width: 3rem;">
+                        <mat-label>Pagina</mat-label>
+                        <input matInput  type="number" [(ngModel)]="firma.num_pagina" (change)="validaPaginaInput($event,firma)" min="1" max="{{totalPages}}"/>
+                    </mat-form-field>
+                </div>
+
+
+                  <mat-form-field  *ngIf="totalPages==1">
+                    <mat-label>Ubicación</mat-label>
+                    <mat-select [(ngModel)]="firma.ubicacion">
+                      <mat-option [value]="data.listaUbicaciones[5].codigo" (click)="selectUbicacion(firma)">
+                        {{ data.listaUbicaciones[5].valor }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+              </div>
+  
+              <div fxLayout="column">
+                <button mat-icon-button (click)="quitarFirma(i,j)" color="warn" matTooltip="Eliminar posición de firma">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>        
+      </div>
+    </div>
+
+    <div [hidden]="bGuardar==false" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap.xs="10px">
+      <div fxHide.xs fxFlex fxLayoutAlign="end center" fxLayoutGap="10px" fxLayoutAlign.xs="start center">
+        <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+        <button mat-button color="warn" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

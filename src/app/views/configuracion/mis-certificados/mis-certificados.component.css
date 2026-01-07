@@ -1,0 +1,69 @@
+@media (max-width: 599px) {
+  .certificado-title {
+      font-size: 65%;
+  }
+}  
+
+@media (min-width: 599px) {
+  .certificado-title {
+      font-size: 100%;
+  }
+}
+
+.titulo{
+    margin-left: -7%;
+    margin-top: -7%;
+    width: 112%;
+  }
+
+  .origen{
+      margin-left: 15%;
+  }
+
+  table {
+    width: 100%;
+  }
+
+.bar {
+  height: 35px;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 22px 22px 0px 0px;
+  -moz-border-radius: 22px 22px 0px 0px;
+  -webkit-border-radius: 10px 10px 0px 0px;
+}
+
+.mat-header-cell {
+  font-size: 10px !important;
+  font-weight: 1000 !important;
+  
+  color: black !important;
+  background-color: #f0f0f0 !important;
+  text-align: center !important;
+}
+
+.mat-cell {
+  font-size: 10px !important;
+  text-align: center !important;
+}
+
+th.mat-header-cell:first-of-type, td.mat-cell:first-of-type, td.mat-footer-cell:first-of-type {
+  padding-left: 5px !important;
+}
+
+th.mat-header-cell:last-of-type, td.mat-cell:last-of-type, td.mat-footer-cell:last-of-type {
+  padding-right: 5px !important;
+}
+
+th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
+  padding: 5px !important;
+  border: 1px solid #e0e0e0;
+}
+
+tr.mat-header-row {
+  height: auto !important;
+}
+
+.overflow-hidden {
+  overflow-y: hidden !important;
+}

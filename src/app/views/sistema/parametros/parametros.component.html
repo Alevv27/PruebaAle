@@ -1,0 +1,88 @@
+<h2 class="white-toolbar">{{languages.administracionParametros | translate}}</h2>
+
+<div fxLayout="row" fxLayoutGap="5px" fxLayoutAlign="space-between center">
+  <div fxFlex fxLayoutGap="10px" fxLayoutAlign="start center">
+    <mat-form-field fxFlex.xs>
+      <mat-label>{{languages.buscar | translate}}</mat-label>
+      <input matInput [(ngModel)]="text" (input)='updateFilter()'>
+    </mat-form-field>
+  
+    <mat-form-field fxFlex.xs>
+      <mat-label>Grupo</mat-label>
+      <mat-select [(ngModel)]="selectedGrupo" name="grupo" (selectionChange)="updateFilter()">
+          <mat-option *ngFor="let g of grupos" [value]="g">
+            {{ g.descripcion }}
+          </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field fxFlex.xs>
+      <mat-label>Tipo Proceso</mat-label>
+      <mat-select [(ngModel)]="selectedTipoProceso" name="tipoProceso" (selectionChange)="updateFilter()">
+          <mat-option *ngFor="let tp of tipoProcesos" [value]="tp">
+            {{ tp.grupo?.razonSocial }}
+          </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="updateFilter()">{{languages.buscar | translate}}</button>
+  </div>
+
+  <div dir="rtl" style="padding: 10px">
+    <img matTooltip="{{languages.sincronizar | translate}}" 
+      src="assets/images/iconos/sincronizar.png" 
+      width="40"
+      height="40" 
+      (click)="sincronizar()" 
+      alt="Sincronizar"
+      [style.transform]="'rotate(' + (imagerotation ? imagerotation : 0) + 'deg)'">
+  </div>
+</div>
+
+<mat-card class="p-0 m-0" [@animate]="{value:'*', params:{y:'150px', delay:'30ms'}}">
+  <mat-card-content class="p-0">
+    <ngx-datatable class="material ml-0 mr-0" [rows]="data" [columnMode]="'force'" [footerHeight]="50"
+      [scrollbarH]="true" [limit]="10" rowHeight="auto" [messages]="{emptyMessage: 'Ningún parámetro encontrado'}">
+      <ngx-datatable-column name="{{languages.grupoEmpresa | translate}}" [width]="60">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.tipoProceso }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.codigoGrupo | translate}}" [width]="60">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.codigoGrupo }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.grupo | translate}}">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.nombreGrupo }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.valor | translate}}">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.valor }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.descripcion | translate}}">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.descripcion }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.fechaModificacion | translate}}" [width]="90">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row?.fechaModificacion | todate }}
+        </ng-template>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="{{languages.headerAcciones | translate}}" [width]="75">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <button mat-icon-button mat-sm-button color="primary" class="mr-1" (click)="openPopUp(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button mat-sm-button color="warn" (click)="deleteItem(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </mat-card-content>
+</mat-card>

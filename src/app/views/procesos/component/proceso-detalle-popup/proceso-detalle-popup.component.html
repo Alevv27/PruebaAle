@@ -1,0 +1,202 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary" fxLayout="row">
+        <div fxFlex>
+            <h1>{{languages.procesoDetalle | translate}}</h1>
+        </div>
+        <button mat-icon-button color="white" (click)="close()">
+            <mat-icon class="active-icon">close</mat-icon>
+        </button>
+    </mat-toolbar>    
+</mat-dialog-title>
+
+<mat-dialog-content>
+    <div fxLayout="column" fxLayoutGap="10px" style="padding: 0px 5px;">
+        <div fxLayout="column" fxLayoutGap="5px">
+            <strong>{{languages.datosGenerales | translate}}</strong>
+            
+            <div style="overflow-x: auto;">
+                <table mat-table [dataSource]="listaDatoGeneral" class="target">
+
+                    <ng-container matColumnDef="codigo">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum"> {{languages.codigo | translate}} </th>
+                        <td mat-cell *matCellDef="let element"> {{element.codigoNotificacion}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="nombreProceso">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum"> {{languages.nombreProceso | translate}} </th>
+                        <td mat-cell *matCellDef="let element" class="bt-width"> {{element.titulo}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="descripcion">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum"> {{languages.descripcion | translate}} </th>
+                        <td mat-cell *matCellDef="let element" class="bt-width">{{element.comentario}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="firmaAplicada">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum"> {{languages.firmaAplicada | translate}} </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.firmasAplicadas }} de
+                            {{element.minimoFirmantes}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="fechaInicio">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum"> {{languages.fechaInicio | translate}} </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.fechaRegistro2}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="fechaCierre">
+                        <th mat-header-cell *matHeaderCellDef class="alto-colum">{{languages.fechaCierre | translate}}</th>
+                        <td mat-cell *matCellDef="let element"> {{element.fechaCierre2}} </td>
+                    </ng-container>
+                    
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="5px">
+            <div fxLayoutGap="5px" fxLayout="row" fxLayoutAlign="space-between center" *ngIf="!data.disabledActions">
+                <strong>{{languages.headerDocumento | translate}}</strong>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div *ngIf="flagFirmaDataEntry">
+                        <button mat-icon-button mat-sm-button matTooltip="{{languages.posicionesFirma | translate}}" color="primary"
+                            (click)="verDocumentoFCL()">
+                            <mat-icon>manage_accounts</mat-icon>
+                        </button>
+                    </div>
+                    <div>
+                        <button mat-icon-button mat-sm-button matTooltip="{{languages.verComentarios | translate}}" color="primary"
+                            (click)="abrirComentarios()">
+                            <mat-icon matBadge="{{listaDatoGeneral.data[0]?.comentarioNoleido}}" matBadgeSize="small"
+                                [matBadgeHidden]="listaDatoGeneral.data[0]?.comentarioNoleido == 0 || flagComentarioLeido" matBadgeColor="warn"> message</mat-icon>
+                        </button>
+                    </div>
+                    <div *ngIf="!flagFirmaDataEntry && btnFirmar">
+                        <button mat-icon-button mat-sm-button matTooltip="{{languages.posicionesFirma | translate}}" color="primary"
+                            (click)="abrirFirmaMultiplePosiciones()">
+                            <mat-icon>aspect_ratio</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        
+            <div style="overflow-x: auto;">
+                <table mat-table [dataSource]="listaDocumentos" class="target">
+
+                    <ng-container matColumnDef="nombreDocumento">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.nombreDocumento | translate}}</th>
+                        <td mat-cell *matCellDef="let element"> {{element.nombre_documento}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="tipoDocumento">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.tipoDocumento | translate}}</th>
+                        <td mat-cell *matCellDef="let element"> {{element.nom_tipo_documento}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="accion">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.headerAccion | translate}} </th>
+                        <td mat-cell *matCellDef="let element">
+                            <div fxLayout="row" fxLayoutGap="5px" *ngIf="!data.disabledActions">
+                                <button mat-icon-button color="primary" matTooltip="Descargar" (click)="descargar(element)">
+                                    <mat-icon>download</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" *ngIf="element.nombre_documento.toLowerCase().search('.pdf') > -1" 
+                                    matTooltip="Previsualizar" (click)="verDocumento(element)">
+                                    <img src="assets/images/pegasus/pdf.png" style="height: 2em;" alt="">
+                                </button>
+                            </div>
+                        </td>
+    
+                    </ng-container>
+    
+                    <tr mat-header-row *matHeaderRowDef="documentosdColumns" class="alto-colum"></tr>
+                    <tr mat-row *matRowDef="let row; columns: documentosdColumns;" (click)="selection.toggle(row)">
+                    </tr>
+                </table>    
+            </div>
+            
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="5px">
+            <strong>{{languages.integrantes | translate}}</strong>
+            <div style="overflow-x: auto;">
+                <table mat-table [dataSource]="listaIntegrantes" class="target">
+
+                    <ng-container matColumnDef="tipoUsuario">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.headerTipoUsuario | translate}}</th>
+                        <td mat-cell *matCellDef="let element"> {{element.val_tipo_usuario}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="secuencia">
+                        <th mat-header-cell *matHeaderCellDef>{{languages.headerSecuencia | translate}}</th>
+                        <td mat-cell *matCellDef="let element">{{ element.nro_secuencia }}</td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="usuario">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.headerUsuario | translate}} </th>
+                        <td mat-cell *matCellDef="let element"> {{element.nombre_usuario}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="empresa">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.empresa | translate}} </th>
+                        <td mat-cell *matCellDef="let element">{{element.empresa}}
+                        </td>
+    
+                    </ng-container>
+    
+                    <ng-container matColumnDef="envio">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.envio | translate}} </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.fecha_envio_notificacion ? (element.fecha_envio_notificacion | date: 'dd/MM/yyyy HH:mm') : (languages.pendienteDeEnvio | translate)}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="recepcion">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.recepcion | translate}}  </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.fecha_recepcion_notificacion ? (element.fecha_recepcion_notificacion | date: 'dd/MM/yyyy HH:mm') : (languages.sinIngresoLink | translate)}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="lectura">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.lectura | translate}}  </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.fecha_visualizacion_contrato ? (element.fecha_visualizacion_contrato | date: 'dd/MM/yyyy HH:mm') : (languages.sigueSinLeer | translate)}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="firma">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.firma | translate}}  </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.fecha_firma_digital ? (element.fecha_firma_digital | date: 'dd/MM/yyyy HH:mm') : (element.val_tipo_usuario.toLowerCase().search('informado') > -1 ? (languages.noAplicaFirma | translate) : (languages.sinFirma | translate))}}
+                        </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="correo" *ngIf="viewCorreo">
+                        <th mat-header-cell *matHeaderCellDef> {{languages.headerCorreos | translate}} </th>
+                        <td mat-cell *matCellDef="let element">{{element.correo}}
+                        </td>
+                    </ng-container>
+    
+                    <tr mat-header-row *matHeaderRowDef="integrantesColumns" class="alto-colum"></tr>
+                    <tr mat-row *matRowDef="let row; columns: integrantesColumns;" (click)="selection.toggle(row)">
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+        <button mat-raised-button color="primary" (click)="descargarCargp()" style="font-size: 10px;">
+            {{languages.descargarCargos | translate}}
+        </button>
+        <button *ngIf="btnFirmar" mat-raised-button color="primary" (click)="firmar()">
+            {{!isApprover?(languages.firmar | translate):(languages.aprobar | translate)}}
+        </button>
+</mat-dialog-actions>

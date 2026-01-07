@@ -1,0 +1,93 @@
+<!-- <iframe frameborder="0" name="iframeFirma" id="iframeFirma"  src="http://pegasus.com.pe:8190/SignnetSignature/Servicio |safe: 'resourceUrl'" style="height: 320px; width: 650px"></iframe> -->
+
+
+<!-- <form method="post" id="ssoForm" name="ssoForm" target="iframeFirma" [action]="microservicios.urlFirmaServicio" >
+    <input type="hidden" name="razon"  [(ngModel)]="microservicio.razon"/>
+    <input type="hidden" name="ubicacion"  [(ngModel)]="microservicio.ubicacion" />
+    <input type="hidden" name="comentario" [(ngModel)]="microservicio.comentario" />
+    <input type="hidden" name="cargo" [(ngModel)]="microservicio.cargo"/>
+    <input type="hidden" name="urlConfigService"  [(ngModel)]="microservicio.urlConfiguracion" />
+    <input type="hidden" name="webService"  [(ngModel)]="microservicio.webService" />
+    <input type="hidden" name="imagen"  [(ngModel)]="microservicio.imagen" />
+    <input type="hidden" name="rutaImagen"  [(ngModel)]="microservicio.rutaImagen" />
+    <input type="hidden" name="rutaOrigen" [(ngModel)]="microservicio.rutaOrigen" />
+    <input type="hidden" name="rutaDestino"  [(ngModel)]="microservicio.rutaDestino" />
+    <input type="hidden" name="nombreArchivos"  [(ngModel)]="microservicio.nombreArchivos" />
+    <input type="hidden" name="aplicarImagen"  [(ngModel)]="microservicio.aplicarImagen" />
+    <input type="hidden" name="session" value=""  />
+    <input type="hidden" name="listarArchivos" value="1" />
+    <input type="hidden" name="activarDescripcion" value="1" />
+    <input type="hidden" name="firmarPfxAlmacen" value="1" />
+    <input type="hidden" name="usarPersonalizado" [(ngModel)]="microservicio.usarPersonalizado" />
+    <input type="hidden" name="nomarch" value="" />
+    <input type="hidden" name="nombreTag"  [(ngModel)]="microservicio.nombreTag" />
+    <input type="hidden" name="tamanoFuente"  [(ngModel)]="microservicio.tamanoFuente" />
+    <input type="hidden" name="alias" [(ngModel)]="microservicio.alias" />
+    <input type="hidden" name="session" value="" />
+    <input type="hidden" name="posicionFirma"  [(ngModel)]="microservicio.posicionFirma" />
+    <input type="hidden" name="coordenadas" [(ngModel)]="microservicio.coordenadas" />
+    <input type="hidden" name="invisible" [(ngModel)]="microservicio.invisible" />
+    <input type="hidden" name="ubicacionPagina" [(ngModel)]="microservicio.ubicacionPagina" />
+    <input type="hidden" name="estiloFirma"  [(ngModel)]="microservicio.estiloFirma" />
+    <input type="hidden" name="altoRubrica"  [(ngModel)]="microservicio.altoRubrica" />
+    <input type="hidden" name="anchoRubrica"  [(ngModel)]="microservicio.anchoRubrica" />
+    <input type="hidden" name="numeroPagina" [(ngModel)]="microservicio.numeroPagina" />
+    <input type="hidden" name="tipoFirma" value="1" />
+    <input type="hidden" name="nomarch" value="" />
+    <input type="hidden" name="visor" id="visor" [(ngModel)]="microservicio.visor" />	
+</form> -->
+
+
+
+<!-- <iframe width="100%" height="100%" id="iframeFirma"  frameBorder="0"></iframe> -->
+
+
+<!-- <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe> -->
+
+<div >
+
+    <form  target="frame"  action="http://pegasus.com.pe:8190/SignnetSignature/Servicio" *ngIf="microservicios" #form method="POST"   >
+  <!--       <button mat-raised-button color="primary">test</button> -->
+        <input type="hidden" name="razon"  value="{{microservicios.razon}}" />
+        <input type="hidden" name="ubicacion" value="{{microservicios.ubicacion}}" />
+        <input type="hidden" name="comentario" value="{{microservicios.comentario}}" />
+        <input type="hidden" name="cargo" value="{{microservicios.cargo}}" />
+        <input type="hidden" name="urlConfigService" value="{{microservicios.urlConfiguracion}}" />
+        <input type="hidden" name="webService" value="{{microservicios.webService}}" />
+        <input type="hidden" name="imagen" value="{{microservicios.imagen}}" />
+        <input type="hidden" name="rutaImagen" value="{{microservicios.rutaImagen}}" />
+        <input type="hidden"  name="rutaOrigen" value="{{microservicios.rutaOrigen}}" />
+        <input type="hidden" name="rutaDestino" value="{{microservicios.rutaDestino}}" />
+        <input type="hidden" name="nombreArchivos" value="{{microservicios.nombreArchivos}}" />
+        <input type="hidden" name="aplicarImagen" value="{{microservicios.aplicarImagen}}" />
+        <input type="hidden" name="session" value="" />
+        <input type="hidden" name="listarArchivos" value="1" />
+        <input type="hidden" name="activarDescripcion" value="1" />
+        <input type="hidden" name="firmarPfxAlmacen" value="1" />
+        <input type="hidden" name="usarPersonalizado" value="{{microservicios.usarPersonalizado}}" />
+        <input type="hidden" name="nomarch" value="" />
+        <input type="hidden" name="nombreTag" value="{{microservicios.nombreTag}}" />
+        <input type="hidden" name="tamanoFuente" value="{{microservicios.tamanoFuente}}" />
+        <input type="hidden" name="alias" value="{{microservicios.alias}}" />
+        <input type="hidden" name="session" value="" />
+        <input type="hidden" name="posicionFirma" value="{{microservicios.posicionFirma}}" />
+        <input type="hidden" name="coordenadas" value="{{microservicios.coordenadas}}" />
+        <input type="hidden" name="invisible" value="{{microservicios.invisible}}" />
+        <input type="hidden" name="ubicacionPagina" value="{{microservicios.ubicacionPagina}}" />
+        <input type="hidden" name="estiloFirma" value="{{microservicios.estiloFirma}}" />
+        <input type="hidden" name="altoRubrica" value="{{microservicios.altoRubrica}}" />
+        <input type="hidden" name="anchoRubrica" value="{{microservicios.anchoRubrica}}" />
+        <input type="hidden" name="numeroPagina" value="{{microservicios.numeroPagina}}" />
+        <input type="hidden" name="tipoFirma" value="1" />
+        <input type="hidden" name="nomarch" value="" />
+        <input type="hidden" name="visor" id="visor" value="{{microservicios.visor}}" />	
+    </form>
+    
+</div>
+<!-- <iframe class="custom-frame" #frame width="400" height="400" id="frame" name="frame" frameborder="0" [src]="urlSafe | safeResourceUrl" (load)="onLoad()"></iframe> -->
+
+<iframe class="custom-frame" #frame width="400"  [src]="urlSafe"  height="400" id="frame" name="frame" 
+frameborder="0"></iframe>
+
+
+

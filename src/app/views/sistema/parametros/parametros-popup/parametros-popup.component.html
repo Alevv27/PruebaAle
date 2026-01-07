@@ -1,0 +1,51 @@
+<div>
+  <mat-toolbar color="primary">
+    <h1>{{data.title | translate}}</h1>
+  </mat-toolbar>
+</div>
+<div class="dialogContent">
+  <form [formGroup]="itemForm" (ngSubmit)="submit()">
+    <div fxLayout="row wrap" fxLayout.lt-sm="column">
+  
+      <div fxFlex="100" class="pr-1">
+        <mat-form-field class="full-width">
+          <input matInput type="number" name="codigoGrupo" [formControl]="itemForm.controls['codigoGrupo']"
+            placeholder="{{languages.codigoGrupo | translate}}">
+        </mat-form-field>
+      </div>
+  
+      <div fxFlex="100" class="pr-1">
+        <mat-form-field class="full-width">
+          <input matInput type="number" name="valor" [formControl]="itemForm.controls['codigo']"
+            placeholder="{{languages.codigo | translate}}">
+        </mat-form-field>
+      </div>
+  
+      <div fxFlex="100" class="pr-1">
+        <mat-form-field class="full-width">
+          <input matInput name="documento de identidad" [formControl]="itemForm.controls['nombreGrupo']"
+            placeholder="{{languages.grupo | translate}}">
+        </mat-form-field>
+      </div>
+      <div fxFlex="100" class="pr-1">
+        <mat-form-field class="full-width">
+          <input matInput name="DNI/L.E" [formControl]="itemForm.controls['valor']"
+            placeholder="{{languages.valor | translate}}">
+        </mat-form-field>
+      </div>
+      <div fxFlex="100" class="pr-1">
+        <mat-form-field class="full-width">
+          <input matInput name="DNI/L.E" [formControl]="itemForm.controls['descripcion']"
+            placeholder="{{languages.descripcion | translate}}">
+        </mat-form-field>
+      </div>
+  
+      <div fxFlex="100" class="mt-1">
+        <button mat-raised-button color="primary" [disabled]="itemForm.invalid">{{"Guardar" | translate }}</button>
+        <span fxFlex></span>
+        <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{languages.cancelar |
+          translate}}</button>
+      </div>
+    </div>
+  </form>
+</div>

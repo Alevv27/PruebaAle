@@ -1,0 +1,29 @@
+.mat-header-row {
+    height: 35px !important;
+}
+
+.mat-header-cell {
+    padding-right: 10px;
+}
+
+.mat-row {
+    height: 30px !important;
+}
+
+.mat-cell {
+    padding-right: 10px;
+}
+
+.mat-radio-label {
+    margin-bottom: 0px !important;
+}
+
+label {
+    margin-bottom: 0px !important;
+}
+
+th.mat-header-cell:first-of-type,
+td.mat-cell:first-of-type,
+td.mat-footer-cell:first-of-type {
+    padding-left: 10px !important;
+}

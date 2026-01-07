@@ -1,0 +1,109 @@
+<mat-dialog-title>
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" color="primary">
+        <div fxFlex fxLayout="row" fxLayoutAlign="start center">
+            <h1 class="certificado-title">{{languages.configuracionCertificado | translate}}</h1>
+        </div>
+    
+        <div fxLayout="column" fxLayoutAlign="center center">
+            <button mat-icon-button color="white" (click)="close()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </mat-toolbar>    
+</mat-dialog-title>
+
+<mat-dialog-content [ngClass]="!cargandoCertificados && (!tipoCertificadoSelected || tipoCertificadoSelected.codigo == 0) ? 'overflow-hidden' : ''">
+    <div fxLayout="column" style="padding-top: 10px;">
+        <div *ngIf="cargandoCertificados" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px">
+            <mat-progress-spinner [mode]="'indeterminate'" [diameter]="50"></mat-progress-spinner>
+            <span>{{'Cargando los certificados' | translate}}...</span>
+        </div>
+
+        <div *ngIf="!cargandoCertificados" fxLayout="column" fxLayoutAlign="center stretch" fxLayoutGap="10px">
+
+            <div fxLayout="row" fxLayoutGap="20px">
+                <label>{{languages.origenCertificado | translate}}:</label>
+                <mat-radio-group fxFlex fxLayout="row" fxLayoutGap="15px" [(ngModel)]="tipoCertificadoSelected"
+                    (change)="cambiarSeleccion()">
+                    <mat-radio-button *ngFor="let tipo of tiposCertificados" [value]="tipo" color="primary">
+                        {{ tipo.descripcion  | translate}}
+                    </mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+            <div fxFlex fxLayout="column" *ngIf="tipoCertificadoSelected && tipoCertificadoSelected.codigo == 1">
+                <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="center center" class="bar">
+                    <span fxFlex>{{languages.certificadoAlmacenado | translate}}</span>
+                    <div fxLayout="row" fxLayoutGap="5px">
+                        <a fxLayoutAlign="center center">
+                            <mat-icon matTooltip="{{'Configurar nuevos certificados' | translate}}" (click)="abrirEnrolamiento()">
+                                add_to_photos</mat-icon>
+                        </a>
+                        <a fxLayoutAlign="center center">
+                            <mat-icon matTooltip="{{'Actualizar' | translate}}" (click)="cargarDatos()">cached</mat-icon>
+                        </a>
+                    </div>
+                </mat-toolbar>
+
+                <div style="min-height: 90px; overflow-x: auto;">
+                    <table mat-table [dataSource]="dataSource" style="border: 1px solid gray;">
+                        <ng-container matColumnDef="empresa">
+                            <th mat-header-cell *matHeaderCellDef>{{languages.empresa | translate}}</th>
+                            <td mat-cell *matCellDef="let element"> {{ element.empresa }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="certificado">
+                            <th mat-header-cell *matHeaderCellDef>{{languages.certificado | translate}}</th>
+                            <td mat-cell *matCellDef="let element">
+                                <span *ngIf="!element.editando"> {{ element.certificadoLabel }} </span>
+                                <div *ngIf="element.editando">
+                                    <select [(ngModel)]="element.certificadoSerieSelected">
+                                        <option *ngFor="let c of listCertificados" [value]="c.serie">
+                                            <p>{{ c.empresa + "-" + c.cargo + " - " + c.usuario + "-" + c.serie }}</p>
+                                        </option>
+                                    </select>
+                                </div>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="serie certificado">
+                            <th mat-header-cell *matHeaderCellDef>{{languages.serieCertificado | translate}}</th>
+                            <td mat-cell *matCellDef="let element"> {{ element.serieCertificado }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="expiracion">
+                            <th mat-header-cell *matHeaderCellDef>{{languages.expiracion | translate}}</th>
+                            <td mat-cell *matCellDef="let element"> {{ element.expiracion | todatetime }} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="acciones">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let element">
+                                <button mat-icon-button mat-sm-button *ngIf="!element.editando" (click)="editar(element)" color="primary">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <button mat-icon-button mat-sm-button *ngIf="element.editando" (click)="aceptarCambios(element)" color="primary">
+                                    <mat-icon>check</mat-icon>
+                                </button>
+                                <button mat-icon-button mat-sm-button *ngIf="element.editando" (click)="cancelarCambios(element)" color="warn">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions *ngIf="!cargandoCertificados">
+    <div fxLayout="row" fxLayoutGap="5px">
+        <div>
+            <button mat-button color="warn" (click)="dialogRef.close()">{{'Cerrar' | translate}}</button>
+        </div>
+        <div *ngIf="cambiosHechos">
+            <button mat-flat-button color="primary" (click)="guardar()">{{'Guardar' | translate}}</button>
+        </div>
+    </div>
+</mat-dialog-actions>

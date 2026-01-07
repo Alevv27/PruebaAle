@@ -1,0 +1,62 @@
+@each $colorName, $matColor in $material-colors {
+  $color500: map-get($matColor, 500);
+  $foreground500: map-get(map-get($matColor, contrast), 500);
+  .#{''+$colorName+''} {
+    background-color: $color500 !important;
+
+    // Material CDK Table
+    .mat-table {
+      background: transparent !important;
+    }
+    .ngx-datatable.material *,
+    .mat-table,
+    .mat-cell,
+    .mat-header-cell {
+      color: $foreground500 !important;
+      padding-left: 10px;
+    }
+    .ngx-datatable.material:not(.cell-selection) .datatable-body-row:hover,
+    .ngx-datatable.material:not(.cell-selection)
+      .datatable-body-row:hover
+      .datatable-row-group {
+      background: $color500, 5;
+    }
+  }
+  // Text color
+  .text-#{''+$colorName+''} {
+    color: $color500;
+  }
+  
+  // Header backgrounds
+  .topbar-#{''+$colorName+''} {
+    .topbar.mat-toolbar {
+      background: $color500 !important;
+      color: $foreground500 !important;
+    }
+  }
+  
+
+  // Generate classes for each color shades
+  $contrastMap: map-get($matColor, contrast);
+  @each $shade, $value in $matColor {
+    @if $shade == contrast {
+      
+
+    } @else {
+      .#{''+$colorName+''}-#{$shade} {
+        background-color: $value !important;
+      }
+      // Foreground text color
+      .#{''+$colorName+''}-#{$shade}-fg {
+        color: map-get($contrastMap, $shade) !important;
+      }
+
+      // Text color
+      .text-#{''+$colorName+''}-#{$shade} {
+        color: $value !important;
+      }
+    }
+
+  }
+
+}

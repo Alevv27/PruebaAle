@@ -1,0 +1,27 @@
+<mat-dialog-title>
+  <mat-toolbar fxLayout="row" color="primary">
+    <div fxFlex>
+      <h1>{{'Rechazar Notificacion' | translate}}</h1>
+    </div>
+    <button mat-icon-button mat-sm-button color="white" (click)="dialogRef.close(false)">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-toolbar>
+</mat-dialog-title>
+
+<form [formGroup]="itemForm" (ngSubmit)="submit()">
+  <div fxLayout="column" style="padding-top: 10px;">
+    <p>¿ {{'Estás seguro de rechazar el documento' | translate}} ?</p>
+    <div fxFlex="100" class="pr-1">
+      <mat-form-field class="full-width">
+        <textarea matInput name="motivo" [formControl]="itemForm.controls['texto']" placeholder="{{'Motivo' | translate}}"></textarea>
+      </mat-form-field>
+    </div>
+
+    <div fxFlex="100" class="mt-1">
+      <button mat-raised-button color="primary" [disabled]="itemForm.invalid">{{'Aceptar' | translate}}</button>
+      <span fxFlex></span>
+      <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{'Cancelar' | translate}}</button>
+    </div>
+  </div>
+</form>

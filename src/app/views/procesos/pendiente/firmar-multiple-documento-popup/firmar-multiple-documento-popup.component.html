@@ -1,0 +1,72 @@
+<mat-title-dialog>
+    <mat-toolbar color="primary" fxLayoutGap="10px">
+        <div fxFlex>
+            <span>{{!aprobador? 'Firmar Documentos':'Aprobar Documentos'}}</span>
+        </div>
+        <button mat-icon-button (click)="matDialogRef.close(false)">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar>
+</mat-title-dialog>
+
+<mat-content-dialog>
+    <div style="padding: 10px 0px;">
+        <!--Cargando informacion de certificado-->
+        <div *ngIf="cargandoInformacionCertificado" fxLayout="column" fxLayoutGap="5px" fxLayoutAlign="center center" style="padding: 20px;">
+            <mat-progress-spinner [diameter]="25" [mode]="'indeterminate'" color="primary"></mat-progress-spinner>
+            <span>Cargando información de certificado...</span>
+        </div>
+        
+        <!--Falta configurar certificado-->
+        <div *ngIf="!cargandoInformacionCertificado && (origenCertificado == -1 || (origenCertificado == 1 && !nombreCertificado)) && !aprobador" fxLayoutAlign="center center" fxLayout="column" fxLayoutGap="5px" style="padding: 10px 30px;">
+            <img src="../../../../assets/images/iconos/configuraciones.png" height="50px" alt="Configuracion">
+            <span>Es necesario configurar su certificado</span>
+        </div>
+
+        <div *ngIf="!cargandoInformacionCertificado && step == 1" fxLayout="column" fxLayoutGap="5px">
+            <div *ngIf="!aprobador" fxLayout="row" fxLayoutAlign="center center">
+                <span style="font-weight: bolder;">Certificado frecuente</span>
+            </div>
+            <div  *ngIf="!aprobador" fxLayoutAlign="center center">
+                <span>{{ nombreCertificado || 'No establecido' }}</span>
+            </div>
+            <div fxLayoutAlign="center center">
+                <mat-checkbox [(ngModel)]="documentosLeidos" color="primary" style="font-size: 10px;">Acepto haber leido los documentos objeto de firma</mat-checkbox>
+            </div>
+            <div fxLayoutAlign="center center">
+                <button mat-flat-button color="primary" [disabled]="!documentosLeidos" (click)="firmar()">CONTINUAR</button>
+            </div>
+        </div>
+
+        <div *ngIf="!cargandoInformacionCertificado && step == 2" fxLayout="column" fxLayoutGap="5px">
+            <div *ngIf="!aprobador && origenCertificado == 1 && nombreCertificado" fxLayout="row" fxLayoutAlign="center center">
+                <span style="font-weight: bolder;">Certificado frecuente</span>
+            </div>
+            <div *ngIf="!aprobador && origenCertificado == 1 && nombreCertificado" fxLayoutAlign="center center">
+                <span>{{ nombreCertificado || 'No establecido' }}</span>
+            </div>
+            <div fxLayout="column" fxLayoutGap="5px">
+                <div *ngIf="!aprobador && origenCertificado == 1 && nombreCertificado" fxLayout="row" fxLayoutAlign="center center">
+                    <mat-form-field appearance="outline">
+                        <mat-label>PIN</mat-label>
+                        <input matInput type="password" [(ngModel)]="pin">
+                    </mat-form-field>
+                </div>
+                
+                <mat-form-field fxFlex appearance="outline">
+                    <mat-label>Motivo (opcional)</mat-label>
+                    <textarea matInput name="Motivo" [(ngModel)]="motivo" id="coment" cols="30" rows="6" style="resize: none;"></textarea>
+                </mat-form-field>
+            </div>
+            <div fxLayoutAlign="center center">
+                <mat-checkbox [(ngModel)]="documentosLeidos" color="primary" style="font-size: 10px;">Acepto haber leido los documentos objeto de firma</mat-checkbox>
+            </div>
+            <div *ngIf="!aprobador" fxLayoutAlign="center center">
+                <button mat-flat-button color="primary" [disabled]="(!documentosLeidos || (origenCertificado == 1 && !pin))" (click)="firmar()">INICIAR PROCESO</button>
+            </div>
+            <div *ngIf="aprobador" fxLayoutAlign="center center">
+                <button mat-flat-button color="primary" [disabled]="(!documentosLeidos)" (click)="firmar()">APROBAR</button>
+            </div>
+        </div>
+    </div>
+</mat-content-dialog>

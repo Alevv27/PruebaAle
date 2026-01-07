@@ -1,0 +1,68 @@
+<mat-toolbar fxLayout="row" color="primary">
+    <div fxFlex>
+        <h1>{{languages.verComentarios | translate}}</h1>
+    </div>
+    <button mat-icon-button color="white" (click)="close()">
+        <mat-icon>close</mat-icon>
+    </button>
+</mat-toolbar>
+
+<form fxLayout="column" [formGroup]="comentarioForm">
+    <div fxLayout="row" fxLayout.xs="column" fxLayoutAling="space-between center">
+        <div fxFlex fxFill>
+            <mat-form-field fxFlex>
+                <mat-label>{{languages.ingreseComent | translate}}</mat-label>
+                <textarea matInput [formControl]="comentarioForm.controls['comentario']" maxlength="{{maxChar}}"></textarea>
+                <mat-hint>{{comentarioForm.controls['comentario'].value?.length || 0}}/{{maxChar}}</mat-hint>
+            </mat-form-field>
+        </div>
+        <div fxFlex="30" fxLayoutAlign="center center">
+            <button [disabled]="!habilitarNuevoComentario" mat-raised-button color="primary"
+                (click)="guardarComentario()">{{languages.nuevoComent | translate}}</button>
+        </div>
+    </div>
+</form>
+
+<mat-card  *ngIf="comentarios.length==0" style="margin-top: 20px;">
+    <mat-hint>{{languages.noHayComents | translate}}</mat-hint>
+</mat-card>
+
+<mat-card *ngFor="let comentario of comentarios; let i = index">
+    <mat-card-header fxLayout="column">
+        <mat-card-title fxFlex fxLayout="row" fxLayout.xs="row">
+            <div fxFlex="70" fxFlex.xs="50">
+                {{comentario.nombreUsuario}}
+            </div>
+            <div fxFlex style="font-size: small;">
+                {{comentario.fechaModificacion2}}
+            </div>
+        </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div fxLayout="row" fxLayout.xs="column" fxLayoutAling="space-between center">
+            <div fxFlex="80">
+                <textarea fxFlex rows="5" type="text" style="resize : none;" [attr.id]="'inputComent'+i"
+                    [(ngModel)]="comentario.comentario" maxlength="{{maxChar}}" disabled></textarea>
+            </div>
+            <div fxFlex fxLayout="row" fxLayoutAlign="space-around center">
+                <button *ngIf="usuarioComentario?.codigoUsuario == comentario.codigoUsuario && !editing" mat-icon-button
+                    color="primary" (click)="editarComentario(i)" matTooltip="{{languages.editar | translate}}">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button *ngIf="usuarioComentario?.codigoUsuario == comentario.codigoUsuario && !editing" mat-icon-button
+                    color="warn" (click)="quitarComentario(comentario.codigoComentario)"
+                    matTooltip="{{languages.eliminar | translate}}">
+                    <mat-icon>delete</mat-icon>
+                </button>
+                <button *ngIf="usuarioComentario?.codigoUsuario == comentario.codigoUsuario && editing" mat-icon-button
+                    color="primary" (click)="terminarEdicion(i)" matTooltip="{{languages.guardar | translate}}">
+                    <mat-icon>check</mat-icon>
+                </button>
+                <button *ngIf="usuarioComentario?.codigoUsuario == comentario.codigoUsuario && editing" mat-icon-button
+                    color="warn" (click)="cancelarEdicion(i)" matTooltip="{{languages.cancelar | translate}}">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,66 @@
+<!-- Botón de chat con imagen -->
+<button *ngIf="!showChat &&  !minimize" id="chat-button" style="border: none !important; outline: none !important;"  (click)="toggleChat()" class="chat-popup-icon button">
+    <div class="chat-icon-container chat-popup-icon">
+        <img src="assets/images/chat-bot/sofia.png">
+        <div *ngIf="!showStart &&  !minimize" class="welcome-message">
+            <p>{{welcomeMsg}}</p>
+        </div>
+    </div>
+</button>
+<!-- Boton de mi minimizar-->
+<button class="chat-minimize" *ngIf="!minimize" (click)="minimizeChatBot()">
+    <img src="assets/images/chat-bot/bottom.png" width="25" height="25">
+</button>
+<button class="chat-maximize" *ngIf="minimize" (click)="minimizeChatBot()">
+    <img src="assets/images/chat-bot/top.png" width="25" height="25">
+</button>
+<!-- Ventana emergente de chat -->
+<div class="chat-popup" *ngIf="showChat &&  !minimize" #chatContainer>
+    <div class="contenedor">
+        <div class="header blue">
+            <img src="assets/images/chat-bot/sofia.png" width="65" style="position:absolute; margin-top: -31px"
+                height="90">
+            <h4 style="margin-top: 0.9rem; vertical-align: middle; margin-left: 4.5rem; color: #fff;">{{nameBot}},<br>
+                Asistente virtual</h4>
+            <button class="cerrar" (click)="toggleOpciones()" style="margin-left: 7.1rem;">
+                <img src="assets/images/chat-bot/puntos.png" width="13" height="16">
+            </button>
+            <button class="cerrar" (click)="toggleChat()">
+                <img src="assets/images/chat-bot/minimize.png" width="13" height="14">
+            </button>
+        </div>
+        <div class="opciones" *ngIf="mostrarOpciones">
+            <ul>
+                <li (click)="clearChat()">{{"Limpiar"| translate}}</li>
+                <li (click)="traducir()">{{"Traducir"| translate}}</li>
+            </ul>
+        </div>
+    </div>
+    <div #messageContainer class="messages">
+        <div *ngFor="let message of messages" class="message me"
+            [ngClass]="{'me': message.sentByUser, 'other': !message.sentByUser}">
+            <p [innerHTML]="message.content" style="margin-bottom: 0.3rem"></p>
+            <div *ngIf="message.options && !message.menu" style="margin-bottom: 0.3rem;">
+                <div *ngFor="let option of message.options">
+                    <button (click)="selectOption(option)" class="chat-option-button">{{option.label}}</button>
+                </div>
+            </div>
+            <div *ngIf="message.menu" style="margin-bottom: 0.3rem;">
+                <div *ngFor="let option of message.options">
+                    <button (click)="selectOption(option)" class="chat-option-button menu">{{option.label}}</button>
+                </div>
+            </div>
+            <div *ngIf="message.policy" class="chat-policy-buttons">
+                <div *ngFor="let policy of message.policy">
+                    <button (click)="selectOption(policy)" class="chat-policy-button policy">{{policy.label}}</button>
+                </div>
+            </div>
+            <div class="timestamp" [ngClass]="{'meTime': message.sentByUser}">{{ message.timestamp}}</div>
+        </div>
+    </div>
+    <div class="chat-input-container">
+        <input matInput type="text" name="mensaje" class="chat-input" [(ngModel)]="inputValue"
+            placeholder="Escribe un mensaje..." (keyup.enter)=" inputValue.trim() !== '' && enviarMensaje()">
+        <button class="send-button" (click)="enviarMensaje()"><img src="assets/images/chat-bot/envia.png"></button>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<div>
+  <mat-toolbar color="primary">
+    <div fxFlex="100">
+      <h1 matDialogTitle>{{data.title | translate}}</h1>
+    </div>
+  </mat-toolbar>
+</div>
+
+<form [formGroup]="itemForm" (ngSubmit)="submit()">
+  <div fxLayout="row wrap" fxLayout.lt-sm="column" style="padding-top: 10px;">
+
+    <div fxFlex="100" class="pr-1">
+      <mat-form-field class="full-width">
+        <input matInput type="number" name="ruc" [readonly]="!isNew" [formControl]="itemForm.controls['ruc']" placeholder="Ruc">
+        <mat-error *ngIf="(itemForm.controls['ruc'].hasError('min') || itemForm.controls['ruc'].hasError('max')) && !itemForm.controls['ruc'].hasError('requerid')">El RUC debe tener 11 dígitos</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div fxFlex="100" class="pr-1">
+      <mat-form-field class="full-width">
+        <input matInput name="razonSocial" [formControl]="itemForm.controls['razonSocial']" placeholder="{{languages.headerRazonsocial | translate}}">
+      </mat-form-field>
+    </div>
+
+    <div fxFlex="100" class="pr-1">
+      <mat-form-field class="full-width">
+        <input matInput name="direccion" [formControl]="itemForm.controls['direccion']" placeholder="{{languages.headerDirecion | translate}}">
+      </mat-form-field>
+    </div>
+
+    <div fxFlex="100" class="pr-1">
+      <mat-form-field class="full-width">
+        <input matInput type="number" name="telefono" [formControl]="itemForm.controls['telefono']"
+          placeholder="{{languages.headerTelefono | translate}}">
+      </mat-form-field>
+    </div>
+
+    <div fxFlex="100" class="mt-1">
+      <button mat-raised-button color="primary" type="submit" [disabled]="itemForm.invalid">{{"Guardar" | translate }}</button>
+      <span fxFlex></span>
+      <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{languages.cancelar | translate}}</button>
+    </div>
+  </div>
+</form>

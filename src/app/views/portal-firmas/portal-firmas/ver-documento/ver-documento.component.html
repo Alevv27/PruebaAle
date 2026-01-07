@@ -1,0 +1,36 @@
+<div fxFill fxLayout="column">
+  <div>
+    <mat-toolbar color="primary">
+
+      <div fxFlex="100">
+        <h1>{{languages.vistaPrevia | translate}}</h1>
+      </div>
+
+      <button mat-icon-button (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+
+    </mat-toolbar>
+  </div>
+
+  <div fxFlex style="position: relative;">
+    <ng2-pdfjs-viewer id="pdf-reader" class="custom-pdfjs-viewer"
+      print="false" 
+      find="false" 
+      secondaryToolbarToggle="true" 
+      fullScreen="false"
+      openFile="false" 
+      viewBookmark="false"
+      firmar="true" 
+      [pdfSrc]="pdfSrc">
+    </ng2-pdfjs-viewer>
+    
+    <button *ngIf="showBottoms" mat-icon-button matTooltip="Firmar" class="btnFirmaFlotante background-primary" (click)="open()" [disabled]="!enabledFirmar">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <button *ngIf="showBottoms" mat-icon-button matTooltip="Posicionar firma" class="btnPosicionarFirmaFlotante background-primary" (click)="posicionarFirma()" [disabled]="!enabledPosicionarFirma">
+      <mat-icon>highlight_alt</mat-icon>
+    </button>
+  </div>
+</div>

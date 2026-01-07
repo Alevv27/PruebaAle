@@ -1,0 +1,153 @@
+<div fxLayout="column" fxLayoutGap="5px" >
+    <div fxLayout="row" fxLayoutGap="10px">
+        <div fxFlex>
+            <div class="form-row"><h2 class="white-toolbar">{{languages.listadoReportes | translate}}</h2>
+                <button mat-icon-button mat-sm-button color="white" (click)="startTour();" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+                    <mat-icon>help</mat-icon>
+                </button>
+            </div>
+        </div>
+        <mat-slide-toggle id="busqueda" color="primary" [(ngModel)]="notificacionParametro.busquedaAvanzada">Búsqueda avanzada</mat-slide-toggle>
+    </div>
+    
+    <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
+
+        <!-- Campos - búsqueda avanzada -->
+        <mat-form-field fxFlex.xs *ngIf="notificacionParametro.busquedaAvanzada">
+            <input matInput placeholder="ID de Proceso" type="number" [(ngModel)]="notificacionParametro.idProceso">
+        </mat-form-field>
+        
+        <mat-form-field fxFlex.xs *ngIf="notificacionParametro.busquedaAvanzada">
+            <input matInput placeholder="Nombre de Proceso" [(ngModel)]="notificacionParametro.nombreProceso">
+        </mat-form-field>
+
+        <mat-form-field fxFlex.xs *ngIf="notificacionParametro.busquedaAvanzada">
+            <input matInput placeholder="Nombre de Usuario Registro" [(ngModel)]="notificacionParametro.nombreUsuarioRegistro">
+        </mat-form-field>
+
+        <mat-form-field fxFlex.xs *ngIf="notificacionParametro.busquedaAvanzada">
+            <input matInput placeholder="DNI o Nombre de Integrante" [(ngModel)]="notificacionParametro.dniNombreIntegrante">
+        </mat-form-field>
+
+        <!-- Campos - búsqueda básica -->
+        <mat-form-field fxFlex.xs>
+            <mat-label>{{languages.empresa | translate}}</mat-label>
+            <mat-select id="empresa" [(ngModel)]="selectedEmpresa">
+                <mat-option [value]="todaEmpresa">Todas</mat-option>
+                <mat-option *ngFor="let empresa of empresas" [value]="empresa">
+                    {{empresa.razonSocial}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field fxFlex.xs>
+            <mat-label>{{languages.estadoNotificacion | translate}}</mat-label>
+            <mat-select id="estado" [(ngModel)]="idEstadoNotificacion" name="tipoEmpresa">
+                <mat-option *ngFor="let u of listaEstadoNotificacion" [value]="u.id">
+                    {{u.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field fxFlex.xs>
+            <input id="desde" matInput [matDatepicker]="dp" placeholder="{{languages.desde | translate}}" [(ngModel)]="notificacionParametro.fechaInicio">
+            <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+            <mat-datepicker #dp></mat-datepicker>
+        </mat-form-field>
+        
+        <mat-form-field fxFlex.xs>
+            <input id="hasta" matInput [matDatepicker]="dp2" placeholder="{{languages.hasta | translate}}" [(ngModel)]="notificacionParametro.fechaFin">
+            <mat-datepicker-toggle matSuffix [for]="dp2"></mat-datepicker-toggle>
+            <mat-datepicker #dp2></mat-datepicker>
+        </mat-form-field>
+        
+        <button id="buscar" mat-raised-button color="primary" (click)="buscar()">{{languages.buscar | translate}}</button>
+        <button *ngIf="notificacionParametro?.busquedaAvanzada" mat-button color="warn" (click)="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+    <mat-card class="p-0 m-0">
+        <mat-card-content class="p-0">
+            <ngx-datatable class="material" [rows]="notificacion" 
+                [footerHeight]="50" [scrollbarH]="true" [limit]="10" [columnMode]="ColumnMode.force"
+                [selectionType]="SelectionType.checkbox" [selected]="selected" (select)="onSelect($event)"
+                rowHeight="auto" [messages]="{emptyMessage: languages.ningunRegistro | translate}">
+                
+                <ngx-datatable-column name="" [width]="35" [checkboxable]="true"
+                    [headerCheckboxable]="true">
+                </ngx-datatable-column>
+                
+                <ngx-datatable-column name="Id" [width]="100">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.codigoNotificacion }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.nombreProceso | translate}}" [width]="250">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.titulo }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.empresaAsociada | translate}}" [width]="220">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.varRazonSocial }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.registro | translate}}" [width]="150">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.fechaRegistro2 }}
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-column name="{{languages.usuarioRegistro | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.nomUsuarioRegistro }}
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-column name="{{languages.headerAcciones | translate}}" [width]="100">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <div fxLayout="row" fxLayoutGap="5px">
+                            <button id="detalles" mat-icon-button mat-sm-button color="primary"
+                                matTooltip="Ver detalles"
+                                (click)="openDetallesPopUp(row)">
+                                <mat-icon>description</mat-icon>
+                            </button>
+                            <button id="eliminar" *ngIf="currentEstadoNotificacion != 5" 
+                                mat-icon-button mat-sm-button color="warn"
+                                matTooltip="Eliminar notificación"
+                                (click)="openEliminarNotificacion(row)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                            <button id="motivo" *ngIf="currentEstadoNotificacion == 4 || currentEstadoNotificacion == 5" 
+                                mat-icon-button mat-sm-button color="warn"
+                                matTooltip="Ver motivo de {{ currentEstadoNotificacion == 4 ? 'rechazo' : 'eliminación' }}"
+                                (click)="openMotivoRechazo(row)">
+                                <mat-icon>feedback</mat-icon>
+                            </button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+
+            </ngx-datatable>
+        </mat-card-content>
+    </mat-card>
+
+    <div fxLayout="column" fxLayoutGap="10px" style="padding-top: 15px; padding-bottom: 15px;">
+        <div>
+            <div fxLayout="row" fxLayoutGap="5px">
+                <button id="excel" mat-icon-button color="primary" (click)="descargarExcel()" matTooltip="{{'Descargar Excel' | translate}}">
+                    <img src="assets/images/iconos/excel.png" width="30" height="30">
+                </button>
+                <button id="csv" mat-icon-button color="primary" (click)="descargarCSV()" matTooltip="{{'Descargar CSV' | translate}}">
+                    <img src="assets/images/iconos/csv.png" width="30" height="30">
+                </button>
+            </div>
+        </div>
+
+        <div>
+            <button id="documentos" mat-raised-button color="primary" *ngIf="currentEstadoNotificacion != 5" (click)="descargar()">
+                Descargar
+            </button>
+        </div>
+    </div>
+
+</div>

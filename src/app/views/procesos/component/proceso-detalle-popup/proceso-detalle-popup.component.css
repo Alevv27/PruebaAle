@@ -1,0 +1,70 @@
+
+.titulo{
+    margin-left: -7%;
+    padding-left: 7%;
+    margin-top: -4%;
+    width: 111%;
+}
+
+table {
+    width: 100%;
+  }
+
+.alto-colum{
+    height: 80%;
+}
+
+.mat-header-cell{
+height: 40px;
+}
+
+.bt-width {
+    max-width: 150px;
+    word-wrap: break-word;
+	white-space:normal;
+}
+
+.mat-cell.cdk-cell.cdk-column-nombreDocumento{
+    font-size: 8px;
+}
+
+.custom-datatable ngx-datatable.material .datatable-header .datatable-header-cell {
+    font-size: 8px !important;
+}
+
+th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
+    padding: 5px !important;
+}
+
+.target {
+    border: 1px solid rgb(224, 224, 224);
+}
+
+.target th {
+    height: 15px;
+    font-size: 12px;
+}
+
+.target tr {
+    height: 12px;
+}
+
+.target tr td {
+    font-size: 10px;
+}
+
+.full-width div datatable-header {
+    width: auto !important;
+}
+
+.full-width div datatable-body {
+    width: auto !important;
+}
+
+.mat-dialog-container {
+    padding: 5px !important;
+}
+
+.mat-column-comentario {
+    border-left: 0.5px solid #d0cfcf ;
+}  

@@ -1,0 +1,232 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary" fxLayout="row">
+        <span fxFlex fxHide.xs>{{language.configuracionFirma | translate}}</span>
+        <span fxFlex fxHide.gt-xs style="font-size: 15px;">{{language.configuracionFirma | translate}}</span>
+        <button mat-icon-button mat-sm-button color="white" (click)="dialogRef.close(false)">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content>
+
+    <mat-card class="p-0">
+        <mat-tab-group [(selectedIndex)]=selectedTabIndex>
+            <mat-tab *ngIf="data && data.aprobar" label="Aprobación">
+                <mat-card-content class="card-content-custom" fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="10px">
+                    <mat-slide-toggle [(ngModel)]="aprobacionOTP">
+                        OTP
+                    </mat-slide-toggle>
+                    <button mat-flat-button color="primary"
+                        (click)="guardarTipoAprobacion()">{{language.guardar | translate}}</button>
+                </mat-card-content>
+            </mat-tab>
+
+            <mat-tab label="{{language.firmaActual | translate}}">
+                <mat-card-content fxLayout="row" fxLayoutGap="5px" class="card-content-custom">
+                    <!-- <mat-toolbar *ngIf="!cargandoImagenActual" color="primary" class="custom-toolbar">
+                        <span>Imagen Actual</span>
+                    </mat-toolbar> -->
+
+                    <!-- <div fxFlex fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px"> -->
+                    <div fxLayout="column" fxLayoutGap="5px">
+                        <mat-form-field fxFlex="50">
+                            <mat-label>{{language.empresa | translate}}</mat-label>
+                            <mat-select [(ngModel)]="selectedEmpresa" (selectionChange)="obtenerImagenActual()">
+                                <mat-option *ngFor="let empresa of empresas" [value]="empresa">
+                                    {{empresa.razonSocial}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-slide-toggle [ngClass]="{'marg-b-10': !anularImagen}" [checked]="anularImagen" (change)="changeAnularImagen($event)">
+                            {{language.noUsarImagen | translate}}
+                        </mat-slide-toggle>
+                        <button mat-flat-button color="primary" [disabled]="!anularImagen"
+                        (click)="anularImagenFirma()">{{language.guardar | translate}}</button>
+
+                    </div>
+
+                    <div fxFlex fxLayoutAlign="center center" style="background-color: #e8e8e8;">
+                        <div *ngIf="cargandoImagenActual" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px">
+                            <mat-spinner [mode]="'indeterminate'" [diameter]="30"></mat-spinner>
+                            <span>{{language.cargandoImagenActual | translate}}...</span>
+                        </div>
+        
+                        <div *ngIf="!cargandoImagenActual" fxLayoutAlign="center center">
+                            <div fxLayout="column" fxLayoutAlign="center center">
+                                <span *ngIf="!existeImagenActual">{{language.ningunaImagenFirmaEncontrada | translate}}</span>
+                                <img *ngIf="existeImagenActual" class="imagen-firma" [src]="imagenActualURL"
+                                    alt="Imagen de firma actual">
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-tab>
+
+            <mat-tab label="{{language.cargarFirma | translate}}" [disabled]="anularImagen">
+                <mat-card-content class="card-content-custom">
+                    <div fxLayout="column" fxLayoutGap="10px">
+                        <div fxLayout="column" fxLayoutGap="5px">
+                            <div style="overflow-x: auto;">
+                                <input type="file" [(ngModel)]="imagenFirma" (change)="seleccionarFile($event.target.files)"
+                                    accept=".png, .jpg">
+                            </div>
+        
+                            <div fxFlex fxLayout="row">
+                                <div *ngIf="!firmaImagenUrl" fxLayoutAlign="center center" class="space-firm">
+                                    <span>{{language.vistaPrevia | translate}}</span>
+                                    <span>(.png, .jpg)</span>
+                                </div>
+                                <img *ngIf="firmaImagenUrl" class="imagen-firma" [src]="firmaImagenUrl" alt="Imagen de firma">
+                            </div>
+                        </div>
+        
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button mat-flat-button color="primary" [disabled]="!imagenFirma"
+                                (click)="guardarFileFirma()">{{language.guardar | translate}}</button>
+                            <button mat-button color="warn" (click)="eliminarImgenFirma()">{{language.eliminarImagen | translate}}</button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-tab>
+
+            <mat-tab label="{{language.dibujarFirma | translate}}" [disabled]="anularImagen">
+                <mat-card-content class="card-content-custom">
+                    <div fxLayout="column" fxLayoutGap="10px">
+                        <div fxLayout="row" fxLayout.xs="column">
+                            <div fxLayout="column" fxLayoutAlign="center stretch" style="overflow-x: auto;">
+                                <signature-pad #signatureCanvas class="signature" [style.width.px]="600" [options]="signaturePadOptions"></signature-pad>
+                                <div fxHide.gt-xs class="deslizable" [style.width.px]="600">
+                                    
+                                </div>
+                            </div>
+                            
+                            <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="start stretch" fxLayoutGap="5px">
+                                <mat-slider color="primary" matTooltip="Grosor" [(ngModel)]="sliderValue"
+                                    [vertical]="!horizontalSlider" (change)="cambiarGrosor()"></mat-slider>
+                                <div fxLayout="column" fxLayout.xs="row" fxLayoutGap="5px">
+                                    <button mat-mini-fab *ngFor="let color of coloresFirma" [style.background-color]="color.valor"
+                                        (click)="elegirColor(color)" style="width: 25px; height: 25px;"></button>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button mat-raised-button color="primary" (click)="guardarSignnet()">{{language.guardar | translate}}</button>
+                            <button mat-button color="warn" (click)="signaturePad.clear()">{{language.limpiar | translate}}</button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-tab>
+
+            <mat-tab label="{{language.estilosFirma | translate}}" [disabled]="anularImagen">
+                <mat-card-content class="card-content-custom" fxLayout="column">
+                  <mat-form-field>
+                    <input matInput name="texto-firma" placeholder="{{language.textoFirma | translate}}" [(ngModel)]="textoFirma">
+                  </mat-form-field>
+          
+                  <div *ngIf="test && imagenFimaSource">
+                    <img style="border: 1px black solid;" [src]="imagenFimaSource" alt="Imagen de firma">
+                  </div>
+          
+                  <div *ngIf="textoFirma && textoFirma.length > 0" fxLayout="column" fxLayoutGap="5px">
+                    <div *ngFor="let estilo of estilos" style="border: 1px solid;">
+                      <mat-toolbar color="primary" fxLayout="row" style="font-size: 15px; height: 40px;">
+                        <span fxFlex fxHide.xs>{{ estilos.indexOf(estilo) + 1 }} - {{ estilo.fontFamily }}</span>
+                        <span fxFlex fxHide.gt-xs style="font-size: 9px;">{{ estilos.indexOf(estilo) + 1 }} - {{ estilo.fontFamily }}</span>
+                        <button mat-icon-button color="white" matTooltip="Elegir" (click)="elegirEstiloFirma(estilo)">
+                          <mat-icon>done_outline</mat-icon>
+                        </button>
+                      </mat-toolbar>
+                      
+                      <div fxLayout="row" fxLayoutAlign="start center" [style.padding-top.px]="estilo.padding" [style.padding-bottom.px]="estilo.padding" style="padding-left: 5px; overflow-x: auto;">
+                        <div [id]="estilo.fontFamily + '-' + estilos.indexOf(estilo)">
+                          <span [style.font-family]="estilo.fontFamily" [style.font-size.px]="estilo.fontSizePx">{{ textoFirma }}</span>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-tab>
+
+        </mat-tab-group>
+    </mat-card>
+    
+    <!-- <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="5px">
+
+        <div fxFlex="50" fxLayout="column" class="card-content-custom">
+            <mat-toolbar *ngIf="!cargandoImagenActual" color="primary" class="custom-toolbar">
+                <span>Imagen Actual</span>
+            </mat-toolbar>
+
+            <div fxFlex fxLayoutAlign="center center" style="background-color: #e8e8e8;">
+                <div *ngIf="cargandoImagenActual" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px">
+                    <mat-spinner [mode]="'indeterminate'" [diameter]="30"></mat-spinner>
+                    <span>Cargando imagen actual...</span>
+                </div>
+
+                <div *ngIf="!cargandoImagenActual" fxLayoutAlign="center center">
+                    <div fxLayout="column" fxLayoutAlign="center center">
+                        <span *ngIf="!existeImagenActual">{{ mensajeFirmaActual }}</span>
+                        <img *ngIf="existeImagenActual" class="imagen-firma" [src]="imagenActualURL"
+                            alt="Imagen de firma actual">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div fxFlex="50" class="card-content-custom">
+            <div fxLayout="column" fxLayoutGap="10px">
+                <div fxLayout="column" fxLayoutGap="5px">
+                    <div style="overflow-x: auto;">
+                        <input type="file" [(ngModel)]="imagenFirma" (change)="seleccionarFile($event.target.files)"
+                            accept=".png, .jpg">
+                    </div>
+
+                    <div fxFlex fxLayout="row">
+                        <div *ngIf="!firmaImagenUrl" fxLayoutAlign="center center" class="space-firm">
+                            <span>Vista previa</span>
+                            <span>(.png, .jpg)</span>
+                        </div>
+                        <img *ngIf="firmaImagenUrl" class="imagen-firma" [src]="firmaImagenUrl" alt="Imagen de firma">
+                    </div>
+                </div>
+
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <button mat-flat-button color="primary" [disabled]="!imagenFirma"
+                        (click)="guardarFileFirma()">Guardar</button>
+                    <button mat-button color="warn" (click)="eliminarImgenFirma()">Eliminar imagen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-content-custom">
+        <div fxLayout="column" fxLayoutGap="10px">
+            <div fxLayout="row" fxLayout.xs="column">
+                <div fxLayout="column" fxLayoutAlign="center stretch" style="overflow-x: auto;">
+                    <signature-pad #signatureCanvas class="signature" [style.width.px]="600" [options]="signaturePadOptions"></signature-pad>
+                    <div fxHide.gt-xs class="deslizable" [style.width.px]="600">
+                        
+                    </div>
+                </div>
+                
+                <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="start stretch" fxLayoutGap="5px">
+                    <mat-slider color="primary" matTooltip="Grosor" [(ngModel)]="sliderValue"
+                        [vertical]="!horizontalSlider" (change)="cambiarGrosor()"></mat-slider>
+                    <div fxLayout="column" fxLayout.xs="row" fxLayoutGap="5px">
+                        <button mat-mini-fab *ngFor="let color of coloresFirma" [style.background-color]="color.valor"
+                            (click)="elegirColor(color)" style="width: 25px; height: 25px;"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div fxLayout="row" fxLayoutGap="10px">
+                <button mat-raised-button color="primary" (click)="guardarSignnet()">Guardar</button>
+                <button mat-button color="warn" (click)="signaturePad.clear()">Limpiar</button>
+            </div>
+        </div>
+    </div> -->
+
+</mat-dialog-content>

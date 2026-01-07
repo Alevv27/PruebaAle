@@ -1,0 +1,29 @@
+.icon-container {
+    min-width: 202px;
+    min-height: 47px;
+    border: 1px dashed gray;
+}
+
+.size-span {
+    font-size: 8px;
+}
+
+.bar {
+    height: 20px;
+    font-size: 12px;
+    text-align: left;
+    border-radius: 22px 22px 0px 0px;
+    -moz-border-radius: 22px 22px 0px 0px;
+    -webkit-border-radius: 10px 10px 0px 0px;
+}
+
+.pre-icon-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: #d9d9d9;
+}
+
+.image-label {
+    font-size: 10px;
+    color: grey;
+}

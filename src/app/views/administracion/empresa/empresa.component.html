@@ -1,0 +1,74 @@
+<div fxLayout="column" fxLayoutGap="5px">
+
+    <div class="form-row"><h2 class="white-toolbar">{{razonSocial}} {{languages.listaEmpresas | translate}}</h2>
+        <button mat-icon-button mat-sm-button color="white" (click)="startTour()" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+            <mat-icon>help</mat-icon>
+        </button>
+    </div>
+
+    <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="space-between center">
+        <mat-form-field fxFlex.gt-xs="50" fxFlex.xs>
+            <mat-label>{{languages.buscar | translate}} </mat-label>
+            <input id="buscar" matInput type="text" placeholder="{{'Digitar búsqueda' | translate}}" [(ngModel)]="search" (keyup)='updateFilter()'>
+        </mat-form-field>
+
+        <button id="agregar" mat-raised-button color="primary" (click)="openPopUp({}, true)">{{this.languages.agregar | translate}}</button>
+    </div>
+
+    <mat-card class="p-0 m-0" [@animate]="{value:'*', params:{y:'150px', delay:'30ms'}}">
+        <mat-card-content class="p-0">
+            <ngx-datatable class="material ml-0 mr-0" [rows]="data" [columnMode]="'force'" [footerHeight]="50"
+                [scrollbarH]="true" [limit]="10" [messages]="{emptyMessage: 'Ninguna empresa encontrado'}" rowHeight="auto">
+                <ngx-datatable-column name="Ruc" [width]="80">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.ruc }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerRazonsocial | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.razonSocial }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerTelefono | translate}}" [width]="80">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.telefono }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerDirecion | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.direccion }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerUltModifcacion | translate}}" [width]="120">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.fechaModificacion2 }}
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-column name="{{languages.headerAccion | translate}}" [width]="70">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <div fxLayoutGap="5px">
+                            <button id="modificar" mat-icon-button mat-sm-button color="primary" matTooltip="Modificar" (click)="openPopUp(row, false)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button id="eliminar" mat-icon-button mat-sm-button color="warn" matTooltip="Eliminar" (click)="openDeleteDialog(row)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </mat-card-content>
+    </mat-card>
+
+    <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center"
+        style="padding-top: 10px; margin-bottom: 15px;">
+        <button id="excel" mat-icon-button color="primary" (click)="descargarExcel()" matTooltip="{{'Descargar Excel' | translate}}">
+            <img src="assets/images/iconos/excel.png" width="30" height="30">
+        </button>
+        <button id="csv" mat-icon-button color="primary" (click)="descargarCSV()" matTooltip="{{'Descargar CSV' | translate}}">
+            <img src="assets/images/iconos/csv.png" width="30" height="30">
+        </button>
+    </div>
+
+</div>

@@ -1,0 +1,26 @@
+pdf-viewer {
+    display: block;
+    height: 100vh;
+}
+.toolbar {
+    display: none !important;
+}
+
+.btn-firmar {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+}
+
+.btnFirmaFlotante, .btnPosicionarFirmaFlotante {
+    position: absolute;
+    right: 30px;
+}
+
+.btnFirmaFlotante {
+    bottom: 30px;
+}
+
+.btnPosicionarFirmaFlotante {
+    bottom: 80px;
+}

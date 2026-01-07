@@ -1,0 +1,30 @@
+<div class="form-row"><h2 class="white-toolbar">{{languages.reporteConsumo | translate}}</h2>
+  <button mat-icon-button mat-sm-button color="white" (click)="startTour();" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+      <mat-icon>help</mat-icon>
+  </button>
+</div>
+
+<div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="5px">
+  <mat-form-field fxFlex.xs>
+    <input id="desde" matInput [matDatepicker]="dp" placeholder="{{languages.desde | translate}}" [(ngModel)]="filterDate.fechaInicio">
+    <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+    <mat-datepicker #dp></mat-datepicker>
+  </mat-form-field>
+  
+  <mat-form-field fxFlex.xs>
+    <input id="hasta" matInput [matDatepicker]="dp2" placeholder="{{languages.hasta | translate}}" [(ngModel)]="filterDate.fechaFin">
+    <mat-datepicker-toggle matSuffix [for]="dp2"></mat-datepicker-toggle>
+    <mat-datepicker #dp2></mat-datepicker>
+  </mat-form-field>
+
+  <button id="buscar" mat-raised-button color="primary" (click)="buscar()">{{languages.buscar | translate}}</button>
+</div>
+
+<div>
+  <div *ngIf="cargandoDatos" fxLayout="column" fxLayoutGap="10px" fxLayoutAlign="center center" style="padding-top: 50px;">
+    <mat-spinner [diameter]="30"></mat-spinner>
+    <span>{{languages.obteniendoDatos | translate}}...</span>
+  </div>
+  <div *ngIf="!cargandoDatos" echarts [options]="zoomBarOptions" style="height: 400px"></div>
+</div>
+

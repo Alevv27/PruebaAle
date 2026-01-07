@@ -1,0 +1,16 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary">
+        <h2>{{ data.title }}</h2>
+    </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content class="custom-dialog-content">
+    <p>{{ data.mensaje }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <div fxFill fxLayout="row" fxLayoutAlign="space-between center">
+        <button *ngIf="!cancelDisabled" mat-button color="warn" (click)="close(false)">Cancelar</button>
+        <button mat-raised-button color="primary" (click)="close(true)">{{ confirmLabel }}</button>
+    </div>
+</mat-dialog-actions>

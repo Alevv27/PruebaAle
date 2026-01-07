@@ -1,0 +1,122 @@
+<div class="form-row"><h2 class="white-toolbar">{{languages.portaldeFirmas | translate}}</h2>
+    <button mat-icon-button mat-sm-button color="white" (click)="startTour()" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+        <mat-icon>help</mat-icon>
+    </button>
+</div>
+
+<div fxLayout="column" style="margin-top: 5px; padding: 5px;">
+
+    <div fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="10px">
+        <div fxFlex fxLayout="row">
+            <mat-form-field appearance="fill">
+                <mat-label>{{languages.empresa | translate}}</mat-label>
+                <mat-select id="empresa" [(ngModel)]="selectedEmpresa">
+                    <mat-option *ngFor="let empresa of empresas" [value]="empresa">
+                        {{empresa.razonSocial}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <button mat-icon-button color="primary" matTooltip="Ver Configuración"
+            (click)="verConfiguracionParametro(null, true)">
+            <mat-icon [inline]="true" id="config" style="font-size: 45px;">settings</mat-icon>
+        </button>
+    </div>
+
+    <div fxLayout="row" fxLayoutGap="5px" fxLayoutAlign="start center" style="margin-bottom: 10px;">
+        <div fxLayout="center center">
+            <h3 style="font-weight: bolder; margin-bottom: 0px;">{{languages.documentos | translate}}</h3>
+        </div>
+        <div class="upload_file_container" style="display: inline-block; vertical-align: bottom;">
+            <input id="fileUpload" type="file" class="custom-file-input" ng2FileSelect multiple [uploader]="uploader" accept=".pdf" />
+        </div>
+    </div>
+
+    <div>
+
+        <div class="mb-1">
+            <div ng2FileDrop [ngClass]="{'dz-file-over': hasBaseDropZoneOver}" [uploader]="uploader"
+                class="fileupload-drop-zone">
+                {{languages.messageUploadFile | translate}}
+            </div>
+        </div>
+
+        <mat-card class="p-0 ml-0 mr-0">
+            <mat-card-content class="p-0">
+                <ngx-datatable #ngxDataTable class="material ml-0 mr-0" [rows]="listaDocumentosView" [columnMode]="ColumnMode.force"
+                    [footerHeight]="50" [scrollbarH]="true" [selectionType]="SelectionType.checkbox"
+                    [loadingIndicator]="loading" [selected]="selected" (select)="onSelect($event)" rowHeight="auto"
+                    [messages]="{emptyMessage: languages.ningunDocumento | translate}">
+
+                    <ngx-datatable-column [resizeable]="true" [checkboxable]="true" [headerCheckboxable]="true"
+                        [maxWidth]="30">
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{languages.headerNombre | translate}}">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row?.nombre_archivo }}
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{languages.headerTamanio | translate}}" [maxWidth]="90">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{ row?.size/1024/1024 | number:'.2' }} MB
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{languages.headerEstado | translate}}" [maxWidth]="100">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <div *ngIf="row.progress < 100" fxLayout="column">
+                                <mat-progress-bar [value]="row.progress" color="primary">
+                                </mat-progress-bar>
+                                <span class="pogreesDocument">Leyendo documento....</span>    
+                            </div>
+                            <div *ngIf="row.progress == 100 && !row.isSuccess" fxLayout="column">
+                                <mat-progress-bar [mode]="'indeterminate'" color="primary">
+                                </mat-progress-bar>
+                                <span class="pogreesDocument">Cargando documento...</span>    
+                            </div>
+                            <mat-icon *ngIf="row.isSuccess">check</mat-icon>
+                            <mat-icon *ngIf="row.isCancel" color="accent">cancel</mat-icon>
+                            <mat-icon *ngIf="row.isError" color="warn">error</mat-icon>
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="{{languages.headerAcciones | translate}}" [maxWidth]="160">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            
+                            <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap="5px">
+                                <button mat-icon-button mat-sm-button color="primary" matTooltip="Abrir con visor" (click)="visor2(row)">
+                                    <mat-icon>aspect_ratio</mat-icon>
+                                </button>
+
+                                <button mat-icon-button mat-sm-button color="warn" matTooltip="Quitar documento" (click)="quitarDocumento(row)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+
+                        </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-footer>
+                        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                            let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                            let-isVisible="isVisible">
+                            <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                                [pagerRightArrowIcon]="'datatable-icon-right'"
+                                [pagerPreviousIcon]="'datatable-icon-prev'" [pagerNextIcon]="'datatable-icon-skip'"
+                                [page]="1" [count]="listaDocumentos ? listaDocumentos.length : 0">
+                            </datatable-pager>
+                        </ng-template>
+                    </ngx-datatable-footer>
+                </ngx-datatable>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="start center">
+        <button id="firmar" mat-raised-button color="primary" (click)="firmmar()">{{languages.firmarDigitalmente | translate}}</button>
+    </div>
+
+</div>

@@ -1,0 +1,11 @@
+@import '~@angular/material/theming';
+@include mat-core();
+
+// Keep atleast one file
+@import "pegasus-theme";
+@import "egret-blue";
+@import "egret-red";
+@import "egret-light-purple";
+
+$background: map-get($egret-theme, background);
+$foreground: map-get($egret-theme, foreground);

@@ -1,0 +1,35 @@
+.titulo {
+    margin-left: -7%;
+    margin-top: -7%;
+    width: 113%;
+}
+
+.mat-header-row {
+    height: 35px !important;
+}
+
+.mat-header-cell {
+    padding-right: 10px;
+}
+
+.mat-row {
+    height: 30px !important;
+}
+
+.mat-cell {
+    padding-right: 10px;
+}
+
+.mat-radio-label {
+    margin-bottom: 0px !important;
+}
+
+.mat-radio-custom {
+    margin-top: 10px !important;
+}
+
+th.mat-header-cell:first-of-type,
+td.mat-cell:first-of-type,
+td.mat-footer-cell:first-of-type {
+    padding-left: 10px !important;
+}

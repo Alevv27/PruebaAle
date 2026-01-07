@@ -1,0 +1,8 @@
+<div fxLayout="column" style="padding: 0px 10px;">
+    <mat-form-field appearance="fill">
+        <mat-label>{{ languages.empresa | translate }}</mat-label>
+        <mat-select [(ngModel)]="selectedEmpresa" (selectionChange)="seleccionarChangeEvent()">
+            <mat-option *ngFor="let empresa of empresasAsociadas" [value]="empresa">{{empresa.razonSocial}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>

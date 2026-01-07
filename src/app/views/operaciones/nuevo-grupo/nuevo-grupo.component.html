@@ -1,0 +1,123 @@
+<div>
+    <h2 class="white-toolbar">{{'Nuevo Grupo' | translate}}</h2>
+</div>
+
+<div style="padding: 5px 5px" fxLayoutGap="10px">
+    <mat-horizontal-stepper linear #stepper>
+        <!-- Datos de grupo -->
+        <mat-step [editable]="true">
+          <form [formGroup]="firstFormGroup" fxLayout="column" fxLayoutGap="10px">
+            <ng-template matStepLabel>Datos del grupo</ng-template>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs>
+                    <mat-label>R.U.C</mat-label>
+                    <input matInput formControlName="ruc" placeholder="RUC" type="text">
+                    <mat-error *ngIf="firstFormGroup.controls['ruc'].touched && firstFormGroup.controls['ruc'].hasError('required')">RUC necesario</mat-error>
+                    <mat-error *ngIf="firstFormGroup.controls['ruc'].touched && firstFormGroup.controls['ruc'].hasError('pattern')">RUC inválido</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>{{'Razón Social' | translate}}</mat-label>
+                    <input matInput formControlName="razonSocial" placeholder="{{'Razón Social' | translate}}" type="text">
+                    <mat-error *ngIf="firstFormGroup.controls['razonSocial'].touched && firstFormGroup.controls['razonSocial'].hasError('required')">Razón social necesario</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>{{'Nombre corto' | translate}}</mat-label>
+                    <input matInput formControlName="nombreCorto" placeholder="{{'Nombre corto' | translate}}" type="text">
+                    <mat-error *ngIf="firstFormGroup.controls['nombreCorto'].touched && firstFormGroup.controls['nombreCorto'].hasError('required')">Nombre corto necesario</mat-error>
+                </mat-form-field>
+            </div>
+            <div>
+              <button mat-button color="primary" matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!-- Datos de administrador -->
+        <mat-step [editable]="true">
+          <form [formGroup]="secondFormGroup">
+            <ng-template matStepLabel>Datos del administrador</ng-template>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs>
+                    <mat-label>Tipo de documento</mat-label>
+                    <mat-select formControlName="tipoDoc" required>
+                        <mat-option *ngFor="let tipoDocumento of tipoDocumentos" [value]="tipoDocumento.codigo">
+                            {{tipoDocumento.descripcion}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>{{ selectedTipoDocumento ? selectedTipoDocumento.descripcion : 'Documento de identidad' }}</mat-label>
+                    <input matInput formControlName="documento" placeholder="DNI" type="text">
+                    <mat-error *ngIf="secondFormGroup.controls['documento'].touched && secondFormGroup.controls['documento'].hasError('required')">D.N.I necesario</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>Correo</mat-label>
+                    <input matInput formControlName="correo" placeholder="Correo" type="text">
+                    <mat-error *ngIf="secondFormGroup.controls['correo'].touched && secondFormGroup.controls['correo'].hasError('required')">Correo necesario</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>Contraseña</mat-label>
+                    <input matInput formControlName="contrasenia" placeholder="Contraseña" type="password">
+                    <mat-error *ngIf="secondFormGroup.controls['contrasenia'].touched && secondFormGroup.controls['contrasenia'].hasError('minlength')">Longitud mínima: 6</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>Repetir contraseña</mat-label>
+                    <input matInput formControlName="repContrasenia" placeholder="Contraseña" type="password">
+                    <mat-error *ngIf="secondFormGroup.controls['repContrasenia'].touched && secondFormGroup.controls['repContrasenia'].hasError('required')">Rep. contraseña necesario</mat-error>
+                    <mat-error *ngIf="secondFormGroup.controls['repContrasenia'].touched && secondFormGroup.controls['repContrasenia'].hasError('minlength')">Longitud mínima: 6</mat-error>
+                </mat-form-field>
+                <mat-form-field fxFlex.xs>
+                    <mat-label>Correo</mat-label>
+                    <input matInput formControlName="correo" placeholder="Correo" type="text">
+                </mat-form-field>
+            </div>
+            <div>
+              <button mat-button color="warn" matStepperPrevious>Atrás</button>
+              <button mat-button color="primary" matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!-- Imagenes -->
+        <mat-step>
+            <ng-template matStepLabel>Imágenes</ng-template>
+            <div fxLayout="column" fxLayoutGap="10px">
+                <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="10px">
+                    <div fxLayout="column" fxLayoutGap="5px">
+                        <span class="image-label">Banner:</span>
+                        <input type="file" (change)="cargarIcono($event.target.files)" accept=".jpg, .png" />
+                        <div *ngIf="urlIcono" fxLayout="column" fxLayoutAlign="start strech">
+                            <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="center center" class="bar">
+                                <span fxFlex>{{'Vista Previa' | translate}}</span>
+                            </mat-toolbar>
+                            <div fxLayout="column" fxLayoutAlign="center center" class="pre-icon-container">
+                                <div fxLayout="row" fxLayoutAlign="center center">
+                                    <div *ngIf="urlIcono" class="icon-container">
+                                        <img [src]="urlIconoSafe" alt="Icono de empresa" style="max-width: 200px; max-height: 45px;">
+                                    </div>
+                                    <span class="size-span" style="padding-left: 2px;">45px</span>
+                                </div>
+                                <span class="size-span">200px</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div fxFlex fxLayout="column" fxLayoutGap="5px">
+                        <span class="image-label">Imagen de bienvenida:</span>
+                        <input type="file" (change)="cargarImagenBienvenida($event.target.files)" accept=".jpg, .png" />
+                        <div *ngIf="urlImagenBienvenida">
+                            <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="center center" class="bar">
+                                <span fxFlex>{{'Vista Previa' | translate}}</span>
+                            </mat-toolbar>
+                            <div *ngIf="urlImagenBienvenida">
+                                <img fxFill [src]="urlImagenBienvenidaSafe" alt="Imagen de bienvenida">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <button mat-button color="warn" matStepperPrevious>Atrás</button>
+                    <button mat-flat-button color="primary" (click)="guardarGrupo()">{{'Guardar' | translate}}</button>
+                </div>
+            </div>
+        </mat-step>
+    </mat-horizontal-stepper>
+
+</div>

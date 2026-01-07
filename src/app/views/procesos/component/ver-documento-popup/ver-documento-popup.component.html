@@ -1,0 +1,19 @@
+<div fxFill fxLayout="column">
+  <mat-toolbar color="primary" fxLayout="row">
+    <div fxFlex>
+      <h1>{{languages.vistaPrevia | translate}}</h1>
+    </div>
+  
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-toolbar>
+  
+  <div fxFlex fxLayout="column">
+    <div *ngIf="!urlSafe" fxLayout="column" fxLayoutAlign="center center">
+      <mat-progress-spinner [mode]="'indeterminate'" [diameter]="50"></mat-progress-spinner>
+      <span>{{languages.cargandoDocumento | translate}}</span>
+    </div>
+    <iframe *ngIf="urlSafe" fxFill frameborder="0" [src]="urlSafe" [title]="title"></iframe>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+
+.area {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 3px;
+
+}
+
+.areaFirmas {
+  position: relative;
+  height: 110%;
+  width: 100%;
+  border-radius: 3px;
+  position: relative;
+  overflow-y: auto;
+}
+
+
+.rect {
+  width: 45px;
+  height: 125px;
+  z-index: 2;
+  border: 1px solid black;
+  border-style: dashed;
+  background: transparent;
+
+}
+
+.move {
+  cursor: move;
+}
+
+.content-inside {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+$handle-thickness: 10px;
+
+[data-resize-handle] {
+  position: absolute;
+  user-select: none;
+  z-index: 3;
+}
+
+[data-resize-handle='Top'],
+[data-resize-handle='Right'] {
+  top: 0;
+  right: 0;
+}
+
+[data-resize-handle='Bottom'],
+[data-resize-handle='Left'] {
+  bottom: 0;
+  left: 0;
+}
+
+[data-resize-handle='Top'],
+[data-resize-handle='Bottom'] {
+  width: 100%;
+  height: $handle-thickness;
+  cursor: ns-resize;
+}
+
+[data-resize-handle='Right'],
+[data-resize-handle='Left'] {
+  height: 100%;
+  width: $handle-thickness;
+  cursor: ew-resize;
+}
+
+[data-resize-handle='TopLeft'],
+[data-resize-handle='TopRight'],
+[data-resize-handle='BottomLeft'],
+[data-resize-handle='BottomRight'] {
+  width: $handle-thickness;
+  height: $handle-thickness;
+  z-index: 4;
+}
+
+[data-resize-handle='TopLeft'],
+[data-resize-handle='TopRight'] {
+  top: 0;
+}
+
+[data-resize-handle='BottomLeft'],
+[data-resize-handle='BottomRight'] {
+  bottom: 0;
+}
+
+[data-resize-handle='TopLeft'],
+[data-resize-handle='BottomLeft'] {
+  left: 0;
+}
+
+[data-resize-handle='TopRight'],
+[data-resize-handle='BottomRight'] {
+  right: 0;
+}
+
+[data-resize-handle='TopLeft'] {
+  cursor: nw-resize;
+}
+
+[data-resize-handle='TopRight'] {
+  cursor: ne-resize;
+}
+
+[data-resize-handle='BottomLeft'] {
+  cursor: sw-resize;
+}
+
+[data-resize-handle='BottomRight'] {
+  cursor: se-resize;
+}
+
+.offset-small, .offset-large {
+  position: absolute;
+}
+
+.offset-small {
+  top: 16px;
+  left: 16px;
+}
+
+.offset-large {
+  left: 100px;
+  top: 50px;
+}
+
+
+#pdf_renderizado{
+  position: relative;
+
+}
+#canvas_container{
+  border: solid 0.5px;
+  border-color: gray;
+}

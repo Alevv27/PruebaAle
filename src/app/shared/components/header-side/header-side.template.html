@@ -1,0 +1,75 @@
+<mat-toolbar fxLayout="row" class="topbar">
+  <!-- Sidenav toggle button -->
+
+  <div>
+    <button *ngIf="layoutConf.sidebarStyle !== 'compact'" mat-icon-button id="sidenavToggle" (click)="toggleSidenav()"
+      matTooltip="esconder/mostrar">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+  <div fxHide.lt-md fxLayout="column" fxLayoutAlign="center stretch">
+    <div class="skeleton" *ngIf="loadingLogo"></div>
+    <img *ngIf="!loadingLogo" style="max-width: 200px; max-height: 45px;" [src]="urlSafe" alt="Empresa">
+  </div>
+
+  <div fxFlex fxLayout="column" style="position: relative;">
+    <h6 class="titulo">{{languages.banner | translate}} </h6>
+  </div>
+
+  <div *ngIf="translateEnabled">
+    <button mat-button [matMenuTriggerFor]="menu">
+      <span class="flag-icon {{currentLang.flag}} mr-05"></span>
+      <span>{{currentLang.name}}</span>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item *ngFor="let lang of availableLangs" (click)="setLang(lang)">
+          <span class="flag-icon mr-05 {{lang.flag}}"></span>
+          <span>{{lang.name}}</span>
+      </button>
+    </mat-menu>    
+  </div>
+  
+  <div>
+    <button mat-icon-button [matMenuTriggerFor]="accountMenu" class="topbar-button-right img-button"  matTooltip="Mi cuenta">
+      <img src="assets/images/pegasus/pegasusN2.png" class="pegasus" alt="" />
+    </button>
+    <mat-menu #accountMenu="matMenu">
+      <button mat-menu-item [routerLink]="['/configuracion/profile-settings']">
+        <mat-icon>account_box</mat-icon>
+        <span>{{languages.misDatos | translate}}</span>
+      </button>
+
+      <button mat-menu-item (click)="openCambiarClaveDialog()">
+        <mat-icon>https</mat-icon>
+        <span>{{languages.cambiarClave | translate}}</span>
+      </button>
+      
+      <button *ngIf="showCertificadoOptions" mat-menu-item (click)="openDialogCertificado()">
+        <mat-icon>settings</mat-icon>
+        <span>{{languages.misCertificados | translate}}</span>
+      </button>
+
+      <button *ngIf="showCertificadoOptions" mat-menu-item routerLink="/configuracion/solicitar-certificado">
+        <mat-icon>vpn_key</mat-icon>
+        <span>{{languages.solicitarCertificados | translate}}</span>
+      </button>
+
+      <button mat-menu-item (click)="openDialogAyuda()">
+        <mat-icon>help</mat-icon>
+        <span>{{languages.ayuda | translate}}</span>
+      </button>
+
+      <button mat-menu-item (click)="openDialogFAQ()">
+        <mat-icon>quiz</mat-icon>
+        <span>{{languages.faq | translate}}</span>
+      </button>
+
+      <button mat-menu-item (click)="singOut()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>{{languages.cerrarSesion | translate}}</span>
+      </button>
+    </mat-menu>
+  </div>
+
+</mat-toolbar>

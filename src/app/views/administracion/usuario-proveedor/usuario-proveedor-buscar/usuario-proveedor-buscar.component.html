@@ -1,0 +1,180 @@
+<mat-toolbar color="primary">
+  <h1 matDialogTitle>{{languages.usuarioEmpresa | translate}}</h1>
+</mat-toolbar>
+<mat-progress-bar *ngIf="progressMode=='indeterminate'" [mode]="progressMode"></mat-progress-bar>
+
+<mat-dialog-content>
+
+  <div fxLayout="column">
+
+    <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="5px" fxLayoutGap.xs="0px" fxLayoutAlign="space-between center"  fxLayoutAlign.xs="center stretch" style="padding-top: 10px">
+      <mat-form-field hideRequiredMarker="true">
+        <mat-label>{{languages.coincidencia | translate}}</mat-label>
+        <mat-select [(ngModel)]="tipoCoincidencia" (selectionChange)="listarUsuarioEmpresa()">
+          <mat-option value="0">{{languages.cualquierCoincidencia | translate}}</mat-option>
+          <mat-option value="1">{{languages.headerNombre | translate}}</mat-option>
+          <mat-option value="2">{{languages.headerApellidos | translate}}</mat-option>
+          <mat-option value="3">{{languages.nombresApellidos | translate}}</mat-option>
+          <mat-option value="4">{{languages.documentoIdentidad | translate}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field fxFlex hideRequiredMarker="true">
+        <mat-label> {{languages.buscar | translate}} </mat-label>
+        <input matInput placeholder="{{'Digitar búsqueda' | translate}}" (keyup)='updateFilter()' [(ngModel)]="texto">
+      </mat-form-field>
+
+      <button mat-raised-button *ngIf="data && data.length==0" color="primary" (click)="agregarNuevoUsuario()">
+        {{languages.agregar | translate}}
+      </button>
+        </div>
+
+        <mat-card [ngClass]="!creandoNuevoUsuario ? 'p-0' : ''" class="ml-0 mr-0">
+            <mat-card-content class="p-0">
+                <!--
+        <ngx-datatable #datatable *ngIf="!creandoNuevoUsuario" class="material ml-0 mr-0 mt-0" [rows]="data" [columnMode]="'force'"
+          [footerHeight]="50" [limit]="10" [scrollbarH]="true">
+
+          <ngx-datatable-column [width]="30">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <mat-radio-button (click)="$event.stopPropagation()" (change)="seleccionado(row)"
+                [checked]="selectionModel.isSelected(row)">
+              </mat-radio-button>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column name="{{languages.documentoIdentidad | translate}}">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.documentoIdentidad }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column name="{{languages.nombreCompleto | translate}}">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.nombreCompleto }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column name="{{languages.asociado | translate}}" [width]="100">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.nro_secuencia_firma > 0 ? 'Sí' : 'No' }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column name="{{languages.tipoEmpresa | translate}}" [width]="100">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.tipoEmpresa == 0 ? 'Interno' : row?.tipoEmpresa == 1 ? 'Externo' : 'Ambos' }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-footer>
+            <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+              let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset" let-isVisible="isVisible">
+              <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                [pagerNextIcon]="'datatable-icon-skip'" [page]="page" [size]="5" [count]="totalElements"
+                (change)="changePageTable($event)">
+              </datatable-pager>
+            </ng-template>
+          </ngx-datatable-footer>
+
+        </ngx-datatable>
+        -->
+        <div style="overflow-x: auto">
+          <table mat-table class="custom-table" *ngIf="!creandoNuevoUsuario" [dataSource]="data">
+            <ng-container matColumnDef="seleccionar">
+                <th mat-header-cell *matHeaderCellDef></th>
+                <td mat-cell *matCellDef="let element">
+                    <div fxLayout="column" fxLayoutAlign="center center">
+                        <mat-radio-button (click)="$event.stopPropagation()" (change)="seleccionado(element)" [checked]="selectionModel.isSelected(element)" color="primary">
+                        </mat-radio-button>
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="documento">
+                <th mat-header-cell *matHeaderCellDef>{{languages.documentoIdentidad | translate}}</th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element.documentoIdentidad }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="nombres">
+                <th mat-header-cell *matHeaderCellDef>{{languages.nombreCompleto | translate}}</th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element.nombreCompleto }}
+                </td>
+            </ng-container>
+            <!--
+            <ng-container matColumnDef="asociado">
+                <th mat-header-cell *matHeaderCellDef>{{languages.asociado | translate}}</th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element.nro_secuencia_firma > 0 ? 'Sí' : 'No' }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="tipoEmpresa">
+                <th mat-header-cell *matHeaderCellDef>{{languages.tipoEmpresa | translate}}</th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element.tipoEmpresa == 0 ? 'Interno' : element.tipoEmpresa == 1 ? 'Externo' : 'Ambos' }}
+                </td>
+            </ng-container>
+            -->
+            <tr mat-header-row *matHeaderRowDef="['seleccionar', 'documento', 'nombres']"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['seleccionar', 'documento', 'nombres'];"></tr>
+        </table>
+
+        </div>
+                
+                <mat-paginator *ngIf="!creandoNuevoUsuario" [length]="totalElements" [pageSize]="5" [pageSizeOptions]="[5]" hidePageSize="true" (page)="changePageTable($event)">
+                </mat-paginator>
+
+                <div *ngIf="creandoNuevoUsuario">
+                  <form [formGroup]="nuevoUsuarioFormGroup" fxLayout="column" fxLayoutAlign="center stretch">
+                    <mat-form-field>
+                      <mat-label>{{languages.tipoDocumento | translate}}</mat-label>
+                      <mat-select [formControl]="nuevoUsuarioFormGroup.controls['idTipoDocumento']" (selectionChange)="tipoDocumentoChangedListener($event)">
+                        <mat-option *ngFor="let tipoDocumento of listaTipoDocumento" [value]="tipoDocumento.codigo">
+                          {{ tipoDocumento.descripcion }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+        
+                    <mat-form-field>
+                      <input matInput [formControl]="nuevoUsuarioFormGroup.controls['documentoIdentidad']"
+                        placeholder="{{languages.documentoIdentidad | translate}}" type="text">
+                    </mat-form-field>
+        
+                    <mat-form-field>
+                      <input matInput [formControl]="nuevoUsuarioFormGroup.controls['nombres']" placeholder="{{languages.headerNombre | translate}}">
+                    </mat-form-field>
+        
+                    <mat-form-field>
+                      <input matInput [formControl]="nuevoUsuarioFormGroup.controls['apellidos']" placeholder="{{languages.headerApellidos | translate}}">
+                    </mat-form-field>
+        
+                    <mat-form-field>
+                      <input matInput [formControl]="nuevoUsuarioFormGroup.controls['telefono']" placeholder="{{languages.headerTelefono | translate}}">
+                    </mat-form-field>
+        
+                  </form>
+                </div>
+              </mat-card-content>
+        
+              <mat-card-actions *ngIf="creandoNuevoUsuario">
+                <div fxFill fxLayout="row" fxLayoutAlign="space-between center">
+                  <button mat-flat-button color="primary"
+                    [disabled]="nuevoUsuarioFormGroup.invalid || disabledRegistrarNuevoUsuario"
+                    (click)="registrarNuevoUsuario()">{{languages.continuar | translate}}</button>
+                  <button mat-button color="warn" (click)="cancelarAgregarNuevoUsuario()">{{languages.cancelar | translate}}</button>
+                </div>
+              </mat-card-actions>
+            </mat-card>
+    </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+  <button mat-raised-button color="primary" (click)="continuar()">{{languages.continuar | translate}}</button>
+  <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{languages.cancelar | translate}}</button>
+</mat-dialog-actions>

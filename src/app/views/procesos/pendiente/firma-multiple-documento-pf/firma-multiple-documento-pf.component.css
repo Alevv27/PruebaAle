@@ -1,0 +1,12 @@
+.button-firma{
+   right: 24px; 
+   bottom: 40px; 
+   position: absolute; 
+   z-index: 2;
+}
+.button-firma-horizontal{
+   right: 60px;
+   bottom: 40px; 
+   position: absolute; 
+   z-index: 2; 
+}

@@ -1,0 +1,28 @@
+<mat-dialog-title>
+    <mat-toolbar fxLayout="row" color="primary" fxLayoutGap="15px">
+      <div fxFlex>
+        <h1>{{'Rechazar Notificacion' | translate}}</h1>
+      </div>
+      <button mat-icon-button (click)="dialogRef.close(false)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-toolbar>
+  </mat-dialog-title>
+  
+<mat-dialog-content>
+    <div fxLayout="column" fxLayoutGap="5px" style="padding: 10px;">
+        <p>¿ {{'Estás seguro de rechazar el documento' | translate}} ?</p>
+        <div fxFlex fxLayout="row">
+          <mat-form-field fxFill>
+            <mat-label>Motivo (opcional)</mat-label>
+            <textarea matInput [(ngModel)]="motivo" name="motivo" id="coment" cols="40" rows="10" style="resize: none;"></textarea>
+          </mat-form-field>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+    <button mat-flat-button color="primary" (click)="continuar()">{{'Aceptar' | translate}}</button>
+    <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{'Cancelar' | translate}}</button>
+</mat-dialog-actions>
+  

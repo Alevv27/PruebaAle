@@ -1,0 +1,156 @@
+<div fxLayout="column" fxLayoutGap="5px">
+
+    <div class="form-row"><h2 class="white-toolbar">{{razonSocial}}  {{languages.usuarioEmpresa | translate}}</h2>
+        <button mat-icon-button mat-sm-button color="white" (click)="startTour()" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+            <mat-icon>help</mat-icon>
+        </button>
+    </div>
+
+    <div fxLayout="row" fxLayoutGap="10px" style="padding: 5px 5px 0px 5px">
+        <div fxFlex fxFlex.xs="70" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center"
+            fxLayoutAlign.xs="center stretch" fxLayoutGap="10px" fxLayoutGap.xs="0px">
+
+            <div fxFlex fxLayout="row">
+                <mat-form-field fxFill>
+                    <mat-label>{{languages.buscar | translate}} </mat-label>
+                    <input id="buscar" matInput [(ngModel)]="texto" (keyup)="updateFilter()">
+                </mat-form-field>
+            </div>
+
+            <div fxLayout="row" fxLayoutGap="10px">
+                <mat-form-field fxFlex="50">
+                    <input id="desde" matInput [matDatepicker]="dp" placeholder="{{languages.desde | translate}}" [(ngModel)]="fechaDesde">
+                    <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+                    <mat-datepicker #dp></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field fxFlex="50">
+                    <input id="hasta" matInput [matDatepicker]="dp2" placeholder="{{languages.hasta | translate}}" [(ngModel)]="fechaHasta">
+                    <mat-datepicker-toggle matSuffix [for]="dp2"></mat-datepicker-toggle>
+                    <mat-datepicker #dp2></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field>
+                    <mat-label>{{languages.perfiles | translate}}</mat-label>
+                    <mat-select id="perfil" [(ngModel)]="selectedPerfiles" (selectionChange)="updateFilter()" multiple>
+                        <mat-select-trigger>
+                            {{selectedPerfiles[0] ? selectedPerfiles[0].descripcion : ''}}
+                            <span *ngIf="selectedPerfiles?.length > 1" class="example-additional-selection">
+                                (+{{selectedPerfiles.length - 1}} {{selectedPerfiles?.length === 2 ? 'perfil' : 'perfiles'}})
+                            </span>
+                        </mat-select-trigger>
+                        <mat-option *ngFor="let perfil of listaPerfil" [value]="perfil">{{perfil.descripcion}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div fxLayout="row" fxLayout.xs="column" 
+            fxLayoutAlign="space-between center" 
+            fxLayoutGap="25px"
+            fxLayoutAlign.xs="start center"
+            fxLayoutGap.xs="10px">
+            <div fxLayoutAlign="start center" fxLayoutAlign.xs="center center">
+                <button id="consultar" mat-raised-button color="primary" (click)="consultar()">{{languages.consultar | translate}}</button>
+            </div>
+
+            <div fxLayoutAlign="end center">
+                <a>
+                    <img id="agregar" src="assets/images/iconos/agregar-usuario.png" alt="Agregar" height="40" width="40"
+                        (click)="openPopUp({}, true)">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <mat-card class="p-0 m-0" [@animate]="{value:'*', params:{y:'150px', delay:'30ms'}}">
+        <mat-card-content class="p-0">
+            <ngx-datatable class="material" [rows]="data" [columnMode]="'force'" [footerHeight]="50" [scrollbarH]="true"
+                [limit]="10" rowHeight="auto" [loadingIndicator]="loading" [messages]="{emptyMessage: 'Ningún usuario encontrado'}">
+
+                <ngx-datatable-column name="{{languages.headerEmpresa | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.empresaPadre }}
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-column name="{{languages.headerUsuario | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.nombreUsuario }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerCorreos | translate}}">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.correo }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerPerfil | translate}}" [width]="90">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+
+                        <div *ngFor="let item of row?.listaUsuarioPerfil">
+                            <a class="iconPerfil">
+                                {{item.idPerfil}}
+                            </a>
+                        </div>
+
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerUltModifcacion | translate}}" [width]="110">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.fechaModificacion }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="{{languages.headerAccion | translate}}" [width]="100">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <div fxLayoutGap="5px">
+                            <button id="modificar" mat-icon-button mat-sm-button color="primary" matTooltip="Modificar" (click)="openPopUp(row,false)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button id="clave" mat-icon-button mat-sm-button color="primary" matTooltip="Enviar clave" (click)="enviarClave(row)">
+                                <mat-icon>vpn_key</mat-icon>
+                            </button>
+                            <button id="eliminar" mat-icon-button mat-sm-button color="warn" matTooltip="Eliminar" (click)="openDeleteDialog(row)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+
+                <ngx-datatable-footer>
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <div class="page-count">
+                            <span *ngIf="selectedMessage">
+                                {{selectedCount.toLocaleString()}} {{selectedMessage}} /
+                            </span>
+                            {{rowCount.toLocaleString()}} {{totalMessage}}
+                        </div>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                            [pagerRightArrowIcon]="'datatable-icon-right'" 
+                            [pagerPreviousIcon]="'datatable-icon-prev'"
+                            [pagerNextIcon]="'datatable-icon-skip'"
+                            [page]="page" 
+                            [size]="10" 
+                            [count]="count"
+                            (change)="changePageTable($event)">
+                        </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+
+            </ngx-datatable>
+
+        </mat-card-content>
+    </mat-card>
+
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px" style="padding-top: 10px; padding-bottom: 15px;">
+        <button id="excel" mat-icon-button color="primary" (click)="descargarExcel()" matTooltip="{{'Descargar Excel' | translate}}">
+            <img src="assets/images/iconos/excel.png" width="30" height="30">
+        </button>
+        <button id="csv" mat-icon-button color="primary" (click)="descargarCSV()" matTooltip="{{'Descargar CSV' | translate}}">
+            <img src="assets/images/iconos/csv.png" width="30" height="30">
+        </button>
+    </div>
+</div>

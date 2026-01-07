@@ -1,0 +1,103 @@
+<!-- <div fxLayout="column">
+    <h2 class="white-toolbar">Inputs para el test Firma Visor</h2>
+
+    <mat-dialog-content fxLayout="column">
+        <mat-card class="ml-0 mr-0">
+            <mat-card-content class="p-0">
+                <form [formGroup]="nuevoRegistro" fxLayout="column" fxLayoutAlign="center stretch">
+                    <mat-form-field>
+                        <input matInput [formControl]="nuevoRegistro.controls['codigoDocumento']"
+                            placeholder="Código de documento" type="number">
+                    </mat-form-field>
+                    <mat-form-field>
+                        <input matInput [formControl]="nuevoRegistro.controls['codigoUsuario']"
+                            placeholder="Código de Usuario" type="number">
+                    </mat-form-field>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </mat-dialog-content>
+
+
+</div> -->
+
+<div fxLayout="column" fxLayoutGap="5px">
+    <h2 class="white-toolbar">Inputs para el test Firma Visor</h2>
+
+    <div fxLayout="column" fxLayoutGap="10px" style="padding: 5px 5px 0px 5px">
+
+        <!-- <div fxFlex fxFlex.xs="70" fxLayout="column" fxLayout.xs="column" fxLayoutAlign="space-between start"
+            fxLayoutAlign.xs="center stretch" fxLayoutGap="10px" fxLayoutGap.xs="0px">
+
+            <div fxFlex fxLayout="row">
+                <mat-form-field fxFill>
+                    <mat-label>{{languages.buscar | translate}} </mat-label>
+                    <input matInput [(ngModel)]="texto">
+                </mat-form-field>
+            </div>
+
+            <div fxFlex fxLayout="row">
+                <mat-form-field fxFill>
+                    <mat-label>{{languages.buscar | translate}} </mat-label>
+                    <input matInput [(ngModel)]="texto">
+                </mat-form-field>
+            </div>
+            <div fxFlex fxLayout="row">
+                <mat-form-field fxFill>
+                    <mat-label>{{languages.buscar | translate}} </mat-label>
+                    <input matInput [(ngModel)]="texto">
+                </mat-form-field>
+            </div>
+            <div fxFlex fxLayout="row">
+                <mat-form-field fxFill>
+                    <mat-label>{{languages.buscar | translate}} </mat-label>
+                    <input matInput [(ngModel)]="texto">
+                </mat-form-field>
+            </div>
+        </div> -->
+        <form [formGroup]="nuevoRegistro">
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Código Documento</mat-label>
+                    <input matInput formControlName="codigoDocumento" type=number>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Código Usuario</mat-label>
+                    <input matInput formControlName="codigoUsuario" type=number>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Código Empresa</mat-label>
+                    <input matInput formControlName="codigoEmpresa" type=number>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Número Orden</mat-label>
+                    <input matInput formControlName="numOrden" type=number>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Coordenadas</mat-label>
+                    <input matInput formControlName="coordenadas" type=text>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row wrap" fxLayoutGap="10px" fxLayoutAlign="start center">
+                <mat-form-field fxFlex.xs fxFlex="30">
+                    <mat-label>Fecha Firma</mat-label>
+                    <input matInput [matDatepicker]="dp" formControlName="fechaFirma">
+                <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+                <mat-datepicker #dp></mat-datepicker>
+                </mat-form-field>
+            </div>
+            <div>
+                <button mat-flat-button color="primary" (click)="guardarDatos()"
+                [disabled]="nuevoRegistro.invalid" >Guardar</button>
+            </div>
+        </form>
+
+    </div>

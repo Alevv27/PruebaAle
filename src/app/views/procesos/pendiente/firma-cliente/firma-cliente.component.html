@@ -1,0 +1,35 @@
+<form method="POST" [action]="urlSignnet" target="i-frame" accept-charset="ISO-8859-1" #postform>
+    <input type="hidden" name="razon" id="razon" [value]="microServicios.razon" />
+    <input type="hidden" name="ubicacion" id="ubicacion" [value]="microServicios.ubicacion" />
+    <input type="hidden" name="comentario" id="comentario" [value]="microServicios.comentario" />
+    <input type="hidden" name="cargo" id="cargo" [value]="microServicios.cargo" />
+    <input type="hidden" name="rutaOrigen" id="rutaOrigen" [value]="microServicios.rutaOrigen" />
+    <input type="hidden" name="rutaDestino" id="rutaDestino" [value]="microServicios.rutaDestino" />
+    <input type="hidden" name="rutaImagen" id="rutaImagen" [value]="microServicios.rutaImagen" />
+    <input type="hidden" name="imagen" id="imagen" [value]="microServicios.imagen" />
+    <input type="hidden" name="aplicarImagen" id="aplicarImagen" [value]="microServicios.aplicarImagen" />
+    <input type="hidden" name="usarPersonalizado" id="usarPersonalizado" [value]="microServicios.usarPersonalizado" />
+    <input type="hidden" name="tamanoFuente" id="tamanoFuente" [value]="microServicios.tamanoFuente" />
+    <input type="hidden" name="alias" id="alias" [value]="microServicios.alias" />
+    <input type="hidden" name="posicionFirma" id="posicionFirma" [value]="microServicios.posicionFirma" />
+    <input type="hidden" name="coordenadas" id="coordenadas" [value]="microServicios.coordenadas" />
+    <input type="hidden" name="nombreTag" id="nombreTag" [value]="microServicios.nombreTag" />
+    <input type="hidden" name="ubicacionPagina" id="ubicacionPagina" [value]="microServicios.ubicacionPagina" />
+    <input type="hidden" name="numeroPagina" id="numeroPagina" [value]="microServicios.numeroPagina" />
+    <input type="hidden" name="estiloFirma" id="estilofirma" [value]="microServicios.estiloFirma" />
+    <input type="hidden" name="altoRubrica" id="altoRubrica" [value]="microServicios.altoRubrica" />
+    <input type="hidden" name="anchoRubrica" id="anchoRubrica" [value]="microServicios.anchoRubrica" />
+    <input type="hidden" name="invisible" id="invisible" [value]="microServicios.invisible" />
+    <input type="hidden" name="listarArchivos" value="1" id="listarArchivos" />
+    <input type="hidden" name="activarDescripcion" value="1" id="activarDescripcion" />
+    <input type="hidden" name="firmarPfxAlmacen" value="1" id="firmarPfxAlmacen" />
+    <input type="hidden" name="tipoFirma" value="1" id="tipoFirma" />
+</form>
+
+<div fxLayout="column" fxFill>
+    <iframe *ngIf="!guardandoDocumentos" fxFill id="i-frame" name="i-frame" frameborder="0"></iframe>
+    <div *ngIf="guardandoDocumentos" fxLayout="column" fxLayoutAlign="center center">
+        <mat-progress-spinner [mode]="'indeterminate'" [diameter]="50"></mat-progress-spinner>
+        <span>Guardando documentos...</span>
+    </div>
+</div>

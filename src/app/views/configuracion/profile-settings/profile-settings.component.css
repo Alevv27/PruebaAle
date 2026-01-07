@@ -1,0 +1,65 @@
+.signature-pad {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.signature {
+    border: 1px dashed gray !important;
+}
+
+.card-content-custom {
+    margin-bottom: 0px; 
+    padding-top: 15px !important;
+}
+
+.space-firm {
+    border: 1px dashed grey;
+    background-color: #e4e4e4;
+    min-height: 100px;
+    min-width: 200px;
+    padding: 0px 20px;
+}
+
+.imagen-firma {
+    border: 1px dashed gray;
+    max-height: 100px;
+    max-width: 200px;
+}
+
+@font-face {
+    font-family: 'Amsterdam Signature';
+    src: url('../../../../assets/fonts/Amsterdam Signature.otf');
+}
+
+@font-face {
+    font-family: 'Cristhyna Signature Free';
+    src: url('../../../../assets/fonts/Cristhyna Signature Free.ttf');
+}
+
+@font-face {
+    font-family: 'Thunder Stone Script';
+    src: url('../../../../assets/fonts/Thunder Stone Script.otf');
+}
+
+@font-face {
+    font-family: 'Housttely Signature';
+    src: url('../../../../assets/fonts/Housttely Signature.ttf');
+}
+
+@font-face {
+    font-family: 'MungSignature';
+    src: url('../../../../assets/fonts/MungSignature.ttf');
+}
+
+@font-face {
+    font-family: 'The Ballpoint';
+    src: url('../../../../assets/fonts/The Ballpoint.ttf');
+}
+
+@font-face {
+    font-family: 'Cherella Bold';
+    src: url('../../../../assets/fonts/Cherella Bold.otf');
+}

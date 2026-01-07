@@ -1,0 +1,51 @@
+<mat-dialog-title>
+  <mat-toolbar fxLayout="row" color="primary">
+    <div fxFlex>
+      <h1>{{languages.enviarDocumento | translate}}</h1>
+    </div>
+    <button mat-icon-button color="white" (click)="dialogRef.close(false)">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content>
+  <form [formGroup]="itemForm" style="padding: 5px 0px;">
+    <div fxLayout="column" fxLayoutGap="5px">
+      <div fxLayout="row" fxLayoutGap="5px">
+        <mat-form-field fxFlex>
+          <input matInput name="correo" [formControl]="itemForm.controls['texto']" placeholder="{{languages.headerCorreos | translate}}" type="text">
+        </mat-form-field>
+
+        <button mat-icon-button [disabled]="itemForm.invalid || maxCorreo" (click)="agregarCorreo()" color="primary" matTooltip="Agregar correo">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      
+      <div  fxLayout="column" style="max-height: 100px; padding: 5px 0px;">
+        <mat-chip-list>
+          <mat-chip *ngFor="let correo of correos" fxLayout="row" fxLayoutGap="5px" fxLayoutAlign="space-between center" disableRipple="true" selectable="false">
+            <span fxFlex>{{ correo }}</span>
+            
+            <button mat-icon-button mat-sm-button color="warn" (click)="quitarCorreo(correo)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-chip>
+        </mat-chip-list>
+      </div>
+      <br>
+      <div>
+        <mat-form-field fxFlex>
+          <mat-label>Mensaje (Opcional)</mat-label>
+          <textarea matInput rows="4" maxlength="{{maxChar}}" formControlName="mensaje"></textarea>
+          <mat-hint *ngIf="itemForm.value.mensaje.length!=0">{{itemForm.value.mensaje.length}}/{{maxChar}}</mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+  <button mat-raised-button color="primary" (click)="submit()" [disabled]="!validEnvio()">{{languages.aceptar | translate}}</button>
+  <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{languages.cancelar | translate}}</button>
+</mat-dialog-actions>

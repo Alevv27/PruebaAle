@@ -1,0 +1,89 @@
+<div class="page-wrap height-100 black">
+
+  <div class="session-form-hold">
+
+    <mat-progress-bar mode="determinate" class="session-progress"></mat-progress-bar>
+    <mat-card>
+      <mat-card-content style="margin: 10px">
+        <div class="text-center pt-8 pb-16">
+          <img height="60" [src]="logoEmpresa" alt="">
+          <p class="m-1" style="font-weight: bold">{{languages.bienvenido | translate}}</p>
+          <p class="m-1" style="font-weight: bold">{{languages.sistemaIntermediacion | translate}}</p>
+        </div>
+        <p *ngIf="errorMsg" class="text-center"><small class="text-red">{{errorMsg | translate}}</small></p>
+
+        <form [formGroup]="signinForm" (ngSubmit)="signin()">
+          <div fxLayout="column" fxLayoutGap="5px" *ngIf="!msalLoggedIn">
+            <mat-form-field class="full-width">
+              <input
+                matInput
+                name="Usuario"
+                [formControl]="signinForm.controls['username']"
+                placeholder="{{languages.headerUsuario | translate}}"
+                value="">
+                <mat-error *ngIf="signinForm.controls['username'].hasError('required') && signinForm.controls['username'].touched" 
+                  class="form-error-msg"> Usuario es requerido </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="full-width">
+              <input 
+                type="password"
+                name="Contraseña"
+                matInput
+                [formControl]="signinForm.controls['password']"
+                placeholder="{{languages.contrasenia | translate}}"
+                value="">
+                <mat-error *ngIf="signinForm.controls['password'].hasError('required') && signinForm.controls['password'].touched" 
+                  class="form-error-msg"> Contraseña es requerido </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div style="margin-bottom: 10px;">
+            <mat-form-field class="full-width" *ngIf="empresas != null">
+              <mat-label>{{languages.empresa | translate}}</mat-label>
+              <mat-select [formControl]="signinForm.controls['empresa']">
+                <mat-option *ngFor="let e of empresas" [value]="e">
+                  {{e.razonSocial}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <button mat-raised-button class="mat-primary full-width mb-1 g-recaptcha"
+            [disabled]="signinForm.invalid">{{languages.entrar | translate}}</button>
+          <div fxLayout="row" fxFlexAlign="center center" *ngIf="!msalLoggedIn">
+              <a (click)="goToForgotPassword()" class="mat-primary text-center full-width">{{languages.recuperarClave | translate}}</a>
+          </div>
+
+          <div *ngIf="ssoEnabled && !msalLoggedIn" style="margin-top: 10px;" fxLayoutAlign="center center">
+              <a (click)="msalLogin()">
+                <img src="assets/images/pegasus/signin_with_ms_white.svg" alt="Ingresar por correo" />
+              </a>
+          </div>
+
+          <div *ngIf="ssoEnabled && msalLoggedIn" class="text-center">
+            <a (click)="msalLogout()" class="mat-primary text-center full-width">Cerrar Sesión de Microsoft</a>
+            <span fxFlex></span>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="translateEnabled" class="idioma">
+    <!-- Language Switcher -->
+    <button mat-button [matMenuTriggerFor]="menu" style="font-size: x-large">
+      <span class="flag-icon {{currentLang.flag}} mr-05"></span>
+      <span style="color: white; font-size: 15px;">{{currentLang.name}}</span>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item *ngFor="let lang of availableLangs" (click)="setLang(lang)">
+        <span class="flag-icon mr-05 {{lang.flag}}"></span>
+        <span>{{lang.name}}</span>
+      </button>
+    </mat-menu>
+  </div>
+
+</div>

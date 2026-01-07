@@ -1,0 +1,8 @@
+export const ESTADOS_NOTIFICACION = {
+    PENDIENTE: 1,
+    EN_PROCESO: 2,
+    FINALIZADO: 3,
+    RECHAZADO: 4,
+    ELIMINADO: 5,
+    FINALIZADO_PF: 6,
+}

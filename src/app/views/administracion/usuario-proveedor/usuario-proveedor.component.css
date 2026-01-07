@@ -1,0 +1,17 @@
+.iconPerfil {
+	border: 2px solid #999;
+	color: #222;
+	width: 18px;
+	float: left;
+	text-align: center;
+	margin-left: 2px;
+	margin-right: 2px;
+	font-family : Arial, Verdana, sans-serif;
+	border-radius: 45px 45px 45px 45px;
+	moz-border-radius: 45px 45px 45px 45px;
+/* 	modificar contexto de la aplicacion */
+
+	color: #000000;
+	font-weight: bold;
+	font-family: Arial, Verdana, sans-serif
+}

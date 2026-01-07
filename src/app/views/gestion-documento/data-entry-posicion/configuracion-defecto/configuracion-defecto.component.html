@@ -1,0 +1,223 @@
+<!-- LISTA -->
+<div *ngIf="modo==='list'">
+  <mat-toolbar color="primary">
+    <span>Configuraciones por defecto</span>
+    <span style="flex:1 1 auto"></span>
+    <button mat-raised-button color="primary" (click)="nuevo()">
+      <mat-icon>add</mat-icon> Nueva
+    </button>
+  </mat-toolbar>
+
+  <mat-card style="margin:12px">
+    <mat-progress-bar *ngIf="cargandoLista" mode="indeterminate"></mat-progress-bar>
+
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z1" *ngIf="!cargandoLista">
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef [style.width]="'200px'">Nombre</th>
+        <td mat-cell *matCellDef="let r">{{ r.nombreConfiguracion || r.nombre }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="activo">
+        <th mat-header-cell *matHeaderCellDef [style.width]="'200px'">Activo</th>
+        <td mat-cell *matCellDef="let r">
+          <mat-slide-toggle [checked]="r.estado === 1 || r.estado == null" (change)="toggleActivo(r)">
+          </mat-slide-toggle>
+        </td>
+      </ng-container>
+
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef [style.width]="'200px'">Acciones</th>
+        <td mat-cell *matCellDef="let r">
+          <button mat-icon-button (click)="editar(r)" matTooltip="Editar">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="duplicar(r)" matTooltip="Duplicar">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="eliminar(r)" matTooltip="Eliminar">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+</div>
+
+<!-- FORM -->
+<div *ngIf="modo!=='list'">
+  <mat-toolbar color="primary">
+    <button mat-icon-button (click)="cancelarForm()" matTooltip="Volver a la lista">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>{{ tituloForm }}</span>
+    <span style="flex:1 1 auto"></span>
+
+    <button mat-stroked-button color="warn" id="internos" (click)="openAgregarIntegrante(false)" style="color: white ">
+      Agregar usuarios internos
+    </button>
+    <button mat-stroked-button color="accent" id="externos" style="margin-left:8px; color: white"
+      (click)="openAgregarIntegrante(true)">
+      Agregar usuarios externos
+    </button>
+
+    <button mat-raised-button color="primary" *ngIf="modo != 'editar'" (click)="guardar()" style="margin-left:8px">
+      <mat-icon>save</mat-icon> Guardar
+    </button>
+    <!-- Botón específico de actualización -->
+    <button mat-raised-button color="warn" *ngIf="modo === 'editar'" (click)="actualizar()" style="margin-left:8px">
+      <mat-icon>edit</mat-icon> Actualizar
+    </button>
+  </mat-toolbar>
+
+  <mat-card style="margin:12px">
+    <form [formGroup]="form">
+      <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="10px">
+        <mat-form-field fxFlex="50" appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombreConfiguracion">
+        </mat-form-field>
+
+        <mat-form-field fxFlex="50" appearance="outline">
+          <mat-label>Descripción (opcional)</mat-label>
+          <input matInput formControlName="descripcion">
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="activo">Activo</mat-slide-toggle>
+      </div>
+    </form>
+
+    <!-- INTEGRANTES -->
+    <h2 style="font-weight:bold; margin: 16px 0 8px;">Integrantes</h2>
+
+    <mat-card class="p-0 ml-0 mr-0">
+      <mat-card-content class="p-0" style="overflow-x: auto;">
+        <ngx-datatable class="material ml-0 mr-0" [rows]="listaIntegrante" [columnMode]="ColumnMode.force"
+          [footerHeight]="50" [scrollbarH]="horizontalScrollbar" [limit]="10" rowHeight="auto"
+          [messages]="{emptyMessage:'Sin integrantes'}">
+
+          <!-- Documento -->
+          <ngx-datatable-column name="Documento">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.documentoIdentidad }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Nombres -->
+          <ngx-datatable-column name="Nombres">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.nombres }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Apellidos -->
+          <ngx-datatable-column name="Apellidos">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.apellidos }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Correo -->
+          <ngx-datatable-column name="Correo">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <input matInput type="text" [(ngModel)]="row.correo" placeholder="correo@dominio.com">
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Entidad -->
+          <ngx-datatable-column name="Entidad">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              {{ row?.nombreEmpresa }}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Tipo usuario -->
+          <ngx-datatable-column name="Tipo usuario">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <select fxFlex="100" [(ngModel)]="row.tipoUsuario" name="row.listaPerfil" style="font-size:13px;" #perfil
+                (change)="seleccionPerfil(perfil.value, row)">
+                <option *ngFor="let u of (row.listaPerfil || [])" [value]="u.codigo">
+                  {{ u?.nombrePerfil || u?.nombre }}
+                </option>
+              </select>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Posición Firma -->
+          <ngx-datatable-column name="Posición Firma" [width]="180">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <select fxFlex="100" [(ngModel)]="row.posicionFirma" style="font-size: 13px;">
+                <option value="NN">Ninguna</option>
+                <option value="SD">Superior Derecha</option>
+                <option value="SI">Superior Izquierda</option>
+                <option value="SM">Superior Medio</option>
+                <option value="MD">Medio Derecha</option>
+                <option value="MI">Medio Izquierda</option>
+                <option value="MM">Medio Medio</option>
+                <option value="ID">Inferior Derecha</option>
+                <option value="II">Inferior Izquierda</option>
+                <option value="IM">Inferior Medio</option>
+              </select>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Página Firma -->
+          <ngx-datatable-column name="Página Firma" [width]="220">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <select [(ngModel)]="row.paginaFirma" style="font-size: 13px;">
+                <option value="PRIMERA">Primera página</option>
+                <option value="TODAS">Todas las páginas</option>
+                <option value="ULTIMA">Última página</option>
+                <option value="PERSONALIZADA">Personalizada</option>
+              </select>
+
+              <div *ngIf="row.paginaFirma === 'PERSONALIZADA'" style="margin-top: 5px;">
+                <input type="text" placeholder="Ej: 1,3-5" style="width: 100%; font-size: 12px;"
+                  [(ngModel)]="row.paginasPersonalizadasString" (ngModelChange)="actualizarPaginasPersonalizadas(row)">
+              </div>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Secuencia -->
+          <ngx-datatable-column name="Secuencia" [width]="110">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <input fxFlex="60" type="number" [(ngModel)]="row.nroSecuencia" min="1" style="font-size: 11px;">
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Sin login -->
+          <ngx-datatable-column name="Sin login" [width]="110">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <!-- Usuarios firmantes / aprobadores -->
+              <mat-slide-toggle *ngIf="row.tipoUsuario != 3" [checked]="row.firmaSinLogin == 1"
+                (change)="onToggleSinLogin(row, $event)">
+              </mat-slide-toggle>
+              <!-- Informado -->
+              <mat-slide-toggle *ngIf="row.tipoUsuario == 3" [checked]="false" [disabled]="true"></mat-slide-toggle>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <!-- Acciones -->
+          <ngx-datatable-column name="Acciones" [width]="80">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <button mat-icon-button mat-sm-button color="warn" matTooltip="Quitar" (click)="quitarIntegrante(row)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-footer>
+            <ng-template ngx-datatable-footer-template>
+              <span class="mfoot">Total de integrantes: {{ listaIntegrante.length }}</span>
+            </ng-template>
+          </ngx-datatable-footer>
+        </ngx-datatable>
+      </mat-card-content>
+    </mat-card>
+  </mat-card>
+</div>

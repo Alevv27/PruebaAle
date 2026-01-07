@@ -1,0 +1,107 @@
+<div>
+  <mat-toolbar color="primary">
+    <div fxFlex="100">
+      <h1 matDialogTitle>{{data.title | translate}}</h1>
+    </div>
+  </mat-toolbar>
+</div>
+
+<mat-dialog-content fxLayout="column">
+
+  <div fxLayout="column" style="padding-top: 10px; padding-bottom: 10px;">
+    <div fxLayout="row" fxLayoutGap="15px">
+      <mat-form-field fxFlex="50">
+        <input matInput name="Documento de identidad" placeholder="{{languages.documentoIdentidad | translate}}" disabled
+          [(ngModel)]="form.docUsuario">
+      </mat-form-field>
+      
+      <mat-form-field fxFlex="50">
+        <input matInput name="Tipo de Documento" placeholder="Tipo de Documento" disabled
+          [(ngModel)]="form.tipoDocumento">
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="form.docUsuario && form.docUsuario.length > 0" fxLayout="row" fxLayoutGap="15px">
+      <mat-form-field fxFlex="50">
+        <input matInput name="Nombres" placeholder="{{languages.headerNombre | translate}}" [(ngModel)]="form.nombres">
+      </mat-form-field>
+
+      <mat-form-field fxFlex="50">
+        <input matInput name="Apellidos" placeholder="{{languages.headerApellidos | translate}}"
+          [(ngModel)]="form.apellidos">
+      </mat-form-field>
+    </div>
+
+    <div fxLayout="row" fxLayoutAlign="start center">
+      <button *ngIf="nuevo" mat-raised-button color="primary" (click)="openBuscarPopUp({}, true)">{{languages.agregar |
+        translate}}</button>
+    </div>
+  </div>
+
+  <mat-form-field>
+    <input matInput name="Cargo" [(ngModel)]="form.cargo" placeholder="{{languages.cargo | translate}}">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput name="correo" [(ngModel)]="form.correo" placeholder="{{languages.headerCorreos | translate}}">
+  </mat-form-field>
+
+  <div fxLayout="row" fxLayoutGap="5px">
+    <!-- Empresas externas -->
+    <div fxFlex="50" fxLayout="column" fxLayoutGap="5px">
+      <div fxLayout="row" fxLayoutGap="5px" fxLayoutAlign="start center">
+        <span class="my-label">Empresas: </span>
+
+        <div *ngIf="muchasEmpresas">
+          <button fxHide.xs mat-raised-button color="primary" (click)="openBuscarEmpresa()">
+            Ver todos
+          </button>
+          <mat-icon fxHide.gt-xs (click)="openBuscarEmpresa()">remove_red_eye</mat-icon>
+        </div>
+
+        <div *ngIf="cargandoEmpresas">
+          <mat-progress-spinner [mode]="'indeterminate'" [diameter]="30">
+          </mat-progress-spinner>
+        </div>
+      </div>
+
+      <div *ngIf="!muchasEmpresas" fxFlex fxLayout="column" style="height: 150px; overflow: auto;">
+        <div *ngIf="!cargandoEmpresas" fxLayout="column" style="overflow-y: auto;">
+          <mat-checkbox *ngFor="let empresa of listaEmpresaSeleccionadas" [(ngModel)]="empresa.checked" class="my-check-box" color="primary">
+            {{empresa.empresa.razonSocial}}
+          </mat-checkbox>
+        </div>
+      </div>
+  
+      <div *ngIf="muchasEmpresas" fxLayout="column" fxLayoutGap="10px">
+  
+        <div fxLayout="column" style="height: 150px; overflow: auto;">
+          <mat-checkbox *ngFor="let empresa of empresasSeleccionadas" [checked]="true"
+            (change)="quitarSeleccionado(empresa)" class="my-check-box" color="primary">
+            {{empresa.razonSocial}}
+          </mat-checkbox>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Perfiles -->
+    <div fxFlex="50" fxLayout="column" fxLayoutGap="5px">
+      <span class="my-label">Perfiles: </span>
+      <div fxLayout="column">
+        <mat-checkbox *ngFor="let p of listaPerfiles ; let i = index" [value]="p.codigoParametro"
+          (change)="changeStatus($event, i)" [checked]="p.checked" color="primary">
+          {{p.descripcion}}
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+  <button mat-raised-button color="primary" (click)="submit()">{{languages.guardar | translate}}</button>
+
+  <button mat-button color="warn" type="button" (click)="dialogRef.close(false)">{{languages.cancelar |
+    translate}}</button>
+</mat-dialog-actions>

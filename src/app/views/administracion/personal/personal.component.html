@@ -1,0 +1,113 @@
+<div fxLayout="column" fxLayoutGap="5px">
+
+    <mat-toolbar color="primary" style="padding-top: 10px; padding-bottom: 10px">
+        <h1>Listado de Personas</h1>
+    </mat-toolbar>
+
+    <div fxFlex="row" fxLayoutAlign="space-between center" fxLayoutGap="10px">
+        <div fxFlex>
+            <mat-form-field appearance="outline">
+                <mat-label>Buscar </mat-label>
+                <input matInput placeholder="{{'Digitar búsqueda' | translate}}" (keyup)='updateFilter($event)'>
+            </mat-form-field>
+        </div>
+
+        <div fxLayout="row" fxLayoutGap="10px">
+            <mat-form-field fxFlex="50">
+                <input matInput [matDatepicker]="dp" placeholder="Desde" [(ngModel)]="fechaDesde">
+                <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+                <mat-datepicker #dp></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field fxFlex="50">
+                <input matInput [matDatepicker]="dp2" placeholder="Hasta" [(ngModel)]="fechaHasta">
+                <mat-datepicker-toggle matSuffix [for]="dp2"></mat-datepicker-toggle>
+                <mat-datepicker #dp2></mat-datepicker>
+            </mat-form-field>
+        </div>
+
+        <button mat-raised-button color="primary" (click)="openPopUp({}, true)">Agregar</button>
+    </div>
+
+    <mat-card class="m-0 p-0">
+        <mat-card-content class="p-0">
+            <ngx-datatable class="material ml-0 mr-0" [rows]="usuarios" [columnMode]="'force'"  
+                [footerHeight]="50" [scrollbarH]="true" [limit]="10">
+                <ngx-datatable-column name="Documento Identidad" [width]="120">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.documentoIdentidad }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Nombres">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.nombres }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Apellidos">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.apellidos }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Telefono" [width]="80">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.telefono }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Tipo" [width]="60">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.tipoEmpresa == 0 ? 'Empresa': row?.tipoEmpresa == 1 ? 'Externo' : 'Ambos'}}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Ult. Modificacion" [width]="120">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        {{ row?.fechaModificacionS }}
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-column name="Acción" [width]="80">
+                    <ng-template let-row="row" ngx-datatable-cell-template
+                    style="text-align: left;"
+                    >
+                        <div fxLayoutGap="5px">
+                            <button mat-icon-button mat-sm-button color="primary" (click)="openPopUp(row, false)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button mat-sm-button color="warn" (click)="openDeleteDialog(row)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </ng-template>
+                </ngx-datatable-column>
+                <ngx-datatable-footer>
+                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+                        let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset"
+                        let-isVisible="isVisible">
+                        <div class="page-count">
+                            <span *ngIf="selectedMessage">
+                                {{selectedCount.toLocaleString()}} {{selectedMessage}} /
+                            </span>
+                            {{rowCount.toLocaleString()}} {{totalMessage}}
+                        </div>
+                        <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left'"
+                        [pagerRightArrowIcon]="'datatable-icon-right'" [pagerPreviousIcon]="'datatable-icon-prev'"
+                        [pagerNextIcon]="'datatable-icon-skip'" [page]="page" [size]="10" [count]="count"
+                        (change)="changePageTable($event)">
+                    </datatable-pager>
+                    </ng-template>
+                </ngx-datatable-footer>
+                <ng-template #roleTemplate let-row="row" let-value="value" let-i="index">
+                    <strong> **{{ value }}** </strong>
+                </ng-template>
+            </ngx-datatable>
+        </mat-card-content>
+    </mat-card>
+
+    <div fxLayout="row" fxLayoutGap="10px" style="margin-bottom: 15px;">
+        <button mat-icon-button color="primary" (click)="descargarExcel()" matTooltip="{{'Descargar Excel' | translate}}">
+            <img src="assets/images/iconos/excel.png" width="30" height="30">
+        </button>
+        <button mat-icon-button color="primary" (click)="descargarCSV()" matTooltip="{{'Descargar CSV' | translate}}">
+            <img src="assets/images/iconos/csv.png" width="30" height="30">
+        </button>
+    </div>
+    
+</div>

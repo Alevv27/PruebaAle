@@ -1,0 +1,14 @@
+.titulo{
+    margin-left: -7%;
+    margin-top: -7%;
+    width: 113%;
+}
+
+.my-check-box {
+    font-size: 10px;
+}
+
+.my-label {
+    font-size: 10px;
+    color: #8f8f8f;
+}

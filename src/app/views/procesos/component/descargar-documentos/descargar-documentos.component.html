@@ -1,0 +1,30 @@
+<mat-dialog-title>
+  <mat-toolbar color="primary" fxLayout="row">
+    <div fxFlex>
+      <h1 class="titulo">{{'Descarga de Documentos' | translate}}</h1>
+    </div>
+  
+    <button mat-icon-button color="white" (click)="close()">
+      <mat-icon class="active-icon">close</mat-icon>
+    </button>
+  </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content>
+    <div fxLayoutAlign="center center" fxLayoutGap="10px" style="padding-top: 15px; padding-bottom: 15px">
+
+      <mat-checkbox [(ngModel)]="data.descarga" (change)="changeDescarga($event)" class="checkbox-wrapper" color="primary"></mat-checkbox>
+
+      <span>
+        {{'Acepto haber recibido los documentos seleccionados, los cuales seran leídos por mi persona' | translate}}.
+      </span>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="center center">
+
+    <button mat-raised-button color="primary" [disabled]="!data.descarga"
+      (click)="descargar()">{{'Descargar Documentos' | translate}}</button>
+
+</mat-dialog-actions>

@@ -1,0 +1,28 @@
+.sub_module_skeleton_container {
+    padding-left: 25px;
+}
+
+.module_skeleton {
+    height: 48px;
+    background-color: #033c72;
+    padding-left: 10px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.sub_module_skeleton {
+    height: 48px;
+    background-color: #033c72;
+    animation: pulse 1.0s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.6;
+    }
+}

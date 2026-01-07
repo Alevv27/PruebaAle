@@ -1,0 +1,35 @@
+.best-drop-zone {
+    padding: 0px !important;
+}
+
+.best-file-input {
+    height: 118px;
+}
+
+.small-mat-table tr {
+    height: 25px !important;
+}
+
+.expanded-file-uploader {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    height: 100%; 
+    width: 100%;
+    cursor: pointer;
+    font-size: 0px;
+  }
+  
+.expanded-file-uploader::-webkit-file-upload-button {
+    visibility: hidden;
+}
+  
+.expanded-file-uploader::before {
+    content: '';
+    display: inline-block;
+    background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+    outline: none;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    cursor: pointer;
+}

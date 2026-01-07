@@ -1,0 +1,20 @@
+<div>
+    <mat-toolbar color="primary" style="margin-bottom: 10px;">
+        <div fxFlex>
+            <h1 matDialogTitle>{{languages.ayuda | translate}}</h1>
+        </div>
+
+        <button mat-icon-button (click)="close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar>
+
+    <div style="padding-left: 10px;">
+        <h3>{{languages.contactanos | translate}}</h3>
+        {{languages.sugerencia | translate}} <br>
+        <strong>{{languages.personalContacto | translate}}: </strong> {{languages.soporte | translate}} <br>
+        <strong>{{languages.correoElectronico | translate}}: </strong>{{ email }}<br>
+        <strong>{{languages.headerTelefono | translate}}: </strong>{{ telefono }}<br>
+    </div>
+
+</div>

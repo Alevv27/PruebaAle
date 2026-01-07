@@ -1,0 +1,9 @@
+.info-firmas {
+    padding-bottom: 10px;
+}
+
+@media (max-width: 400px) {
+    .table-scrollable {
+        overflow: auto;
+    }
+}

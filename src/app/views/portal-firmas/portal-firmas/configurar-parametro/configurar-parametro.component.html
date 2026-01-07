@@ -1,0 +1,155 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary" fxLayout="row">
+        <div fxLayoutAlign="center center" fxFlex>
+            <h1 class="titulo">{{languages.configuracionParametros | translate}}</h1>
+        </div>
+        <button mat-icon-button color="white" class="cerrar unfocusable" (click)="close()">
+            <mat-icon class="active-icon" (click)="close()">close</mat-icon>
+        </button>
+    </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content>
+    <div fxLayout="column" style="padding: 10px 5px">
+
+        <div fxLayout="row" fxLayoutGap="10px">
+            <span>{{languages.estampado | translate}}:</span>
+            <mat-radio-group fxFlex fxLayoutGap="15px" aria-label="Estampado" (change)="setEstampado($event)">
+                <mat-radio-button [value]="true" ngDefaultControl [checked]="estampado.visible"
+                    color="primary">{{languages.visible | translate}}</mat-radio-button>
+                <mat-radio-button [value]="false" ngDefaultControl [checked]="estampado.invisible"
+                    color="primary">{{languages.invisible | translate}}</mat-radio-button>
+            </mat-radio-group>
+        </div>
+        <div fxLayout="row" fxLayout.xs="column" fxLayoutGap.gt-xs="10px">
+            <mat-form-field fxFlex="50">
+                <mat-label>{{languages.razon | translate}} </mat-label>
+                <input matInput [(ngModel)]="config.razon">
+            </mat-form-field>
+
+            <mat-form-field fxFlex="50">
+                <mat-label>{{languages.ubicacion | translate}} </mat-label>
+                <input matInput [(ngModel)]="config.ubicacion">
+            </mat-form-field>
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="5px">
+            <div fxLayout="row">
+                <mat-slide-toggle [ngClass]="{'marg-b-10': !config.flagPersonalizado}" [(ngModel)]="config.flagPersonalizado">
+                    {{languages.personalizado | translate}}
+                </mat-slide-toggle>
+            </div>
+            <div *ngIf="config.flagPersonalizado" fxLayout="row" fxLayoutGap="10px">
+                <mat-form-field fxFlex="50">
+                    <mat-label>{{languages.cargo | translate}} </mat-label>
+                    <input matInput [(ngModel)]="config.cargo">
+                </mat-form-field>
+
+                <mat-form-field fxFlex="50">
+                    <mat-label>{{languages.comentario | translate}} </mat-label>
+                    <input matInput [(ngModel)]="config.comentario">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div fxLayout="row" fxLayoutGap="10px">
+            <mat-form-field fxFlex="50">
+                <mat-label>{{languages.dimensionAlto | translate}} </mat-label>
+                <input matInput [(ngModel)]="config.dimensionAlto">
+            </mat-form-field>
+
+            <mat-form-field fxFlex="50">
+                <mat-label>{{languages.dimensionAncho | translate}} </mat-label>
+                <input matInput [(ngModel)]="config.dimensionAncho">
+            </mat-form-field>
+        </div>
+
+        <div fxLayout="row" fxLayoutGap="10px">
+            <div fxLayout="column" fxFlex="50">
+                <mat-form-field>
+                    <mat-label>{{languages.posicionFirma | translate}}</mat-label>
+                    <mat-select [(ngModel)]="config.posicionFirma">
+                        <mat-option *ngFor="let c of config.tipoPosicionFirma" [value]="c.valor">
+                            {{c.descripcion}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field *ngIf="config.posicionFirma=='TA'">
+                    <mat-label>{{languages.tagFirma | translate}}</mat-label>
+                    <input matInput [(ngModel)]="config.tagFirma">
+                </mat-form-field>
+            </div>
+
+            <mat-form-field fxFlex="50">
+                <mat-label>{{languages.estiloFirma | translate}}</mat-label>
+                <mat-select [(ngModel)]="config.estiloFirma">
+                    <mat-option *ngFor="let e of config.tipoEstiloFirma" [value]="e.valor">
+                        {{e.descripcion}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="5px">
+            <div fxLayout="row">
+                <mat-slide-toggle [ngClass]="{'marg-b-10': !config.flagImagen}" [checked]="config.flagImagen" (change)="changeImagen($event)">
+                    {{languages.aplicarFirma | translate}}
+                </mat-slide-toggle>
+            </div>
+            <div *ngIf="visibleImagen" fxLayout="column" fxLayoutGap="5px">
+                <input type='file' [(ngModel)]="imagenFirma" (change)="onSelectFile($event)" accept=".png, .jpg" />
+                <div style="max-height: 60px;" fxLayoutAlign="center center">
+                    <img style="max-height: 60px;" [src]="urlSafe" alt="Imagen de firma">
+                </div>
+            </div>
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="10px">
+            <span>{{languages.selloTiempo | translate}}:</span>
+            <mat-radio-group aria-label="Estampado" fxLayout="row wrap" fxLayoutGap="10px">
+                <mat-radio-button value="0" ngDefaultControl [checked]="selloTiempo.ninguno" (click)="onClickNinguno()" color="primary">
+                    {{languages.ninguno | translate}}</mat-radio-button>
+                <mat-radio-button value="1" ngDefaultControl [checked]="selloTiempo.propio" (click)="onClickPropio()" color="primary">
+                    {{languages.propio | translate}}</mat-radio-button>
+                <mat-radio-button value="2" ngDefaultControl [checked]="selloTiempo.softnet" (click)="onClickSoftnet()" color="primary">
+                    SOFTNET</mat-radio-button>
+            </mat-radio-group>
+            <div fxLayout="column" *ngIf="selloTiempo.propio">
+                <mat-form-field fxFlex="50">
+                    <mat-label>URL </mat-label>
+                    <input matInput [(ngModel)]="config.selloTiempoURL">
+                </mat-form-field>
+
+                <mat-form-field fxFlex="50">
+                    <mat-label>{{languages.headerUsuario | translate}} </mat-label>
+                    <input matInput [(ngModel)]="config.selloTiempoUsuario">
+                </mat-form-field>
+
+                <mat-form-field fxFlex="50">
+                    <mat-label>{{languages.clave | translate}} </mat-label>
+                    <input matInput type="password" [(ngModel)]="config.selloTiempoClave">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div fxLayout="row">
+            <mat-slide-toggle [checked]="config.flagQR" (change)="changeQR($event)">
+                {{languages.aplicarQR | translate}}
+            </mat-slide-toggle>
+        </div>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <div fxLayout="row" fxFill fxLayoutAlign="space-between center">
+        <button mat-raised-button color="primary" (click)="aceptar()">
+            {{languages.aceptar | translate}} 
+        </button>
+
+        <button mat-button color="warn" (click)="cerrar()">
+            {{languages.cancelar | translate}} 
+        </button>
+    </div>
+</mat-dialog-actions>

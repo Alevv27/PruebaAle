@@ -1,0 +1,16 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary" fxLayout="row" fxLayoutGap="15px">
+        <div fxFlex>
+            <h2>{{ data.titulo }}</h2>
+        </div>
+        <button mat-icon-button (click)="matDialogRef.close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar>
+</mat-dialog-title>
+
+<mat-dialog-content>
+    <div style="padding: 5px;">
+        <p>{{ data.mensaje }}</p>
+    </div>
+</mat-dialog-content>

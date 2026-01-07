@@ -1,0 +1,52 @@
+<div class="m-333">  
+    <mat-toolbar color="primary" class="inbox-toolbar">
+    <div fxFlex="50">
+    <h1 matDialogTitle>{{data.title}}</h1>
+    </div>
+  </mat-toolbar>
+  </div>
+    <form [formGroup]="itemForm" (ngSubmit)="submit()">
+    <div fxLayout="row wrap" fxLayout.lt-sm="column">
+  
+      <div fxFlex="50"  class="pr-1">
+        <mat-form-field class="full-width">
+          <input
+          matInput
+          type="number"
+          name="ruc"
+          [formControl]="itemForm.controls['Ruc']"
+          placeholder="Ruc">
+        </mat-form-field>
+     
+        <mat-form-field class="full-width">
+          <input
+          matInput
+          name="Razon social"
+          [formControl]="itemForm.controls['Razon Social']"
+          placeholder="Razon Social">
+        </mat-form-field>
+      
+        <mat-form-field class="full-width">
+          <input
+          matInput
+          name="Direccion"
+          [formControl]="itemForm.controls['direccion']"
+          placeholder="Direccion">
+        </mat-form-field>
+        
+        <mat-form-field class="full-width">
+          <input
+          matInput
+          type="number"
+          name="Teléfono"
+          [formControl]="itemForm.controls['Teléfono']"
+          placeholder="Teléfono">
+        </mat-form-field>
+      </div>
+      <div fxFlex="100" class="mt-1">
+        <button mat-raised-button color="primary" [disabled]="itemForm.invalid">{{"Guardar" | translate }}</button>
+        <span fxFlex></span>
+        <button mat-raised-button mat-dialog-close color="warn">Cancelar</button>
+      </div>
+    </div>
+    </form>

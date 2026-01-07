@@ -1,0 +1,27 @@
+<mat-toolbar mat-dialog-title fxLayout="row" color="primary">
+    <div fxFlex>
+        <h2>{{'Confirmación de Eliminación' | translate}}</h2>
+    </div>
+    <button mat-icon-button color="white" (click)="close(false)">
+        <mat-icon>close</mat-icon>
+    </button>
+</mat-toolbar>
+
+<mat-dialog-content>
+    <div fxLayout="column" fxLayoutGap="10px" style="padding-top: 10px; padding-bottom: 10px;">
+        <span>¿{{'Está seguro de Eliminar el documento' | translate}}?</span>
+        <mat-form-field appearance="fill">
+            <mat-label>{{'Motivo' | translate}}</mat-label>
+            <textarea matInput [(ngModel)]="motivo" (keyup)="nroCaracteresRestantes = 300 - motivo.length" cols="30"
+                rows="5"></textarea>
+        </mat-form-field>
+        <span>{{ nroCaracteresRestantes }} {{'caracteres restantes' | translate}}</span>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <div fxFill fxLayout="row" fxLayoutAlign="space-between center">
+        <button mat-button color="warn" (click)="close(false)">{{'Cancelar' | translate}}</button>
+        <button mat-raised-button color="primary" (click)="eliminar()">{{'Eliminar' | translate}}</button>
+    </div>
+</mat-dialog-actions>

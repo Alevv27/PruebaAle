@@ -1,0 +1,202 @@
+<h2 class="white-toolbar">{{languages.registrarProceso | translate }}</h2>
+
+<div fxLayout="column" fxLayoutGap="10px" style="padding: 10px">
+
+    <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="10px" fxLayoutGap.xs="5px">
+        <div fxFlex="50" fxFlex.xs="100" fxLayout="column" fxLayoutGap="5px" fxLayoutGap.xs="0px">
+            <div>
+                <mat-form-field fxFill>
+                    <input matInput name="titulo" maxlength="{{maxCaracteresTitulo}}" [(ngModel)]="notif.titulo" data-placeholder="{{'Titulo' | translate}}">
+                    <mat-hint *ngIf="notif.titulo.length!=0">{{notif.titulo.length}}/{{maxCaracteresTitulo}}</mat-hint>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field fxFill>
+                    <input matInput name="comentario" maxlength="{{maxCaracteresDescrip}}" [(ngModel)]="notif.comentario" placeholder="{{'Descripcion' | translate}}">
+                    <mat-hint *ngIf="notif.comentario.length!=0">{{notif.comentario.length}}/{{maxCaracteresDescrip}}</mat-hint>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div fxFlex="50" fxLayout="column">
+            <div fxFlex="50" fxLayout="row" fxLayoutAlign="start center">
+                <mat-checkbox (change)="notif.aplicaQR = !notif.aplicaQR" [checked]="notif.aplicaQR" color="primary">
+                  {{ languages.aplicarQR | translate}}  
+                </mat-checkbox>
+            </div>
+        </div>
+    </div>
+
+    <div fxLayout="column" fxLayoutGap="5px">
+        <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px">
+            <h2 style="font-weight: bold; margin-bottom: 0px;">{{languages.documentos | translate}}</h2>
+            <div class="upload_file_container">
+                <input type="file" class="custom-file-input" ng2FileSelect multiple [uploader]="uploader" accept=".pdf"/>
+            </div>
+        </div>
+
+        <div fxLayout="column" fxLayoutGap="10px">
+            
+            <div fxHide.xs>
+                <div ng2FileDrop style="position: relative;" [uploader]="uploader" class="custom-file-droper-container">
+                    <input type="file" ng2FileSelect multiple [uploader]="uploader" accept=".pdf"/>
+                    <span>{{languages.messageUploadFile | translate}}</span>
+                </div>
+            </div>
+
+            <mat-card class="ml-0 mr-0 p-0">
+                <mat-card-content class="p-0" style="overflow-x: auto;">
+                    <table class="default-table" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th width="30%">{{languages.headerNombre | translate }}</th>
+                                <th>{{languages.headerTamanio | translate }}</th>
+                                <th>{{languages.headerEstado | translate }}</th>
+                                <th>{{languages.headerTipoArchivo | translate }}</th>
+                                <th>{{languages.headerAcciones | translate }}</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="listaDocumentos.length; else tableNoData">
+                            <tr *ngFor="let item of listaDocumentos">
+                                <td style="width: 50%;">{{ item.nombre_documento }}</td>
+        
+                                <td nowrap>{{ item.size/1024/1024 | number:'.2' }} MB</td>
+        
+                                <td class="">
+                                    <div *ngIf="item.progress < 100" fxLayout="row" fxLayoutGap="5px">
+                                        <mat-progress-spinner [value]="item.progress" color="primary" [diameter]="20">
+                                        </mat-progress-spinner>
+                                        <span class="pogreesDocument">Leyendo documento....</span>    
+                                    </div>
+                                    <div *ngIf="item.progress == 100 && !item.isSuccess" fxLayout="row" fxLayoutGap="5px">
+                                        <mat-progress-spinner [mode]="'indeterminate'" color="primary" [diameter]="20">
+                                        </mat-progress-spinner>
+                                        <span class="pogreesDocument">Cargando documento...</span>    
+                                    </div>
+                                    <mat-icon *ngIf="item.isSuccess">check</mat-icon>
+                                    <mat-icon *ngIf="item.isCancel" color="accent">cancel</mat-icon>
+                                    <mat-icon *ngIf="item.isError" color="warn">error</mat-icon>
+                                </td>
+                                <td>
+                                    <mat-form-field>
+                                        <mat-select *ngIf="item.nom_tipo_documento.search('pdf') > -1" [(ngModel)]="item.tipo_documento" name="tipoDocumento">
+                                            <mat-option *ngFor="let tipoDocumento of listaTipoDocumento"
+                                                [value]="tipoDocumento.codigo">
+                                                {{tipoDocumento.valor}}
+                                            </mat-option>
+                                        </mat-select>
+
+                                        <mat-select *ngIf="item.nom_tipo_documento.search('pdf') == -1" [(ngModel)]="item.tipo_documento" name="tipoDocumento">
+                                            <mat-option [value]="listaTipoDocumento[1].codigo">{{listaTipoDocumento[1].valor}}</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </td>
+                                <td nowrap>
+                                    <button mat-icon-button mat-sm-button color="warn" matTooltip="{{'Quitar' | translate}}"
+                                        (click)="quitarDocumento(item)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </td>
+        
+                            </tr>
+                        </tbody>
+        
+                        <ng-template #tableNoData>
+                            <p [ngStyle]="{padding: '0 1.2rem', margin: '10px'}">{{languages.messageNotUploadFile | translate}}</p>
+                        </ng-template>
+                    </table>
+        
+                </mat-card-content>
+            </mat-card>
+            
+        </div>
+    </div>
+
+    <div fxLayout="column" fxLayoutGap="5px">
+        <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap.xs="10px">
+            <h2 style="font-weight: bold;">{{languages.integrantes | translate}}</h2>
+
+            <div fxHide.xs fxFlex fxLayoutAlign="end center" fxLayoutGap="10px" fxLayoutAlign.xs="start center">
+                <button mat-raised-button color="primary" (click)="openAgregarIntegrante(false)">{{languages.agregarUsuarioInternos | translate}}</button>
+                <button mat-raised-button color="primary" (click)="openAgregarIntegrante(true)">{{languages.agregarUsuariosExternos | translate}}</button>
+            </div>
+
+            <div fxHide.gt-xs fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="5px">
+                <img src="assets/images/iconos/nuevoUsuario.png" (click)="openAgregarIntegrante(false)" alt="Agregar usuarios internos" width="32" height="32">
+                <img src="assets/images/iconos/nuevoProveedor.png" (click)="openAgregarIntegrante(true)" alt="Agregar usuarios externo" width="32" height="32">
+            </div>
+        </div>
+
+        <div fxFlex>
+            <mat-card class="p-0 ml-0 mr-0">
+                <mat-card-content class="p-0" style="overflow-x: auto;">
+                    <ngx-datatable class="material ml-0 mr-0" [rows]="listaIntegrante" [columnMode]="ColumnMode.force"
+                        [footerHeight]="50" [scrollbarH]="horizontalScrollbar" [limit]="10" rowHeight="auto"
+                        [messages]="{emptyMessage:languages.messageIntegranteAgregado | translate}">
+
+                        <ngx-datatable-column name="{{languages.headerDocumento | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.documentoIdentidad }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerNombre | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.nombres }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerApellidos | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.apellidos }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerCorreo | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <input matInput type="text" [(ngModel)]="row.correo">
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerEntidad | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.nombreEmpresa }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerTipoUsuario | translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <select fxFlex="100" [(ngModel)]="row.tipoUsuario" name="row.listaPerfil" style="font-size: 13px;">
+                                    <option *ngFor="let u of row.listaPerfil" [value]="u.codigo">
+                                        {{ u?.nombrePerfil }}
+                                    </option>
+                                </select>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerSecuencia | translate}}" [width]="100">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <input fxFlex="60" type="number" [(ngModel)]="row.nroSecuencia" min="0" style="font-size: 11px;">
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.sinLogin | translate}}" [width]="100">
+                            <ng-template style="text-align: center;" let-row="row" ngx-datatable-cell-template>
+                                <mat-slide-toggle *ngIf="row.tipoUsuario!=3" [checked]="row.firmaSinLogin==1" (change)="row.firmaSinLogin==1? row.firmaSinLogin=0:row.firmaSinLogin=1"></mat-slide-toggle>
+                                <mat-slide-toggle *ngIf="row.tipoUsuario==3"  [checked]="nofijarInformado(row)"  [disabled]="row.tipoUsuario==3"></mat-slide-toggle>
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{languages.headerAcciones | translate}}" [width]="80">
+                            <ng-template let-row="row" ngx-datatable-cell-template style="margin-top: -7px;">
+                                <button mat-icon-button mat-sm-button color="warn" matTooltip="{{'Quitar' | translate}}"
+                                    (click)="quitarIntegrante(row)">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </ng-template>
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+                </mat-card-content>
+            </mat-card>
+
+        </div>
+    </div>
+
+    <div fxLayout="row">
+        <button mat-raised-button color="primary" (click)="guardar()">{{this.languages.guardar | translate}}</button>
+    </div>
+
+</div>

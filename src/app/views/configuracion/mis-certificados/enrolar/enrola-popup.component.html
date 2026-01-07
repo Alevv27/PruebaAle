@@ -1,0 +1,23 @@
+<mat-toolbar fxLayout="row" fxLayoutGap="25px" color="primary">
+    <div fxFlex>
+        <h1 matDialogTitle>{{'Almacenamiento de certificado' | translate}}</h1>
+    </div>
+
+    <div fxLayout="column" fxLayoutAlign="center center">
+        <button mat-icon-button (click)="close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+</mat-toolbar>
+
+<mat-dialog-content>
+    <div fxLayout="column" fxLayoutGap="10px" fxLayoutAlign="center center" style="padding-top: 10px; padding-bottom: 10px;">
+        <div>
+            <button mat-button color="primary" (click)="solicitarEnrolamiento()">{{'Iniciar Procedimiento de Enrolamiento' | translate}}</button>
+        </div>
+        
+        <div>
+            <button mat-button color="primary" >{{'Ver Información de Solicitud de Certificado' | translate}}</button>
+        </div>
+    </div>
+</mat-dialog-content>

@@ -1,0 +1,68 @@
+<div class="form-row"><h2 class="white-toolbar">{{languages.validacionPDF | translate}}</h2>
+    <button mat-icon-button mat-sm-button color="white" (click)="startTour()" style="margin-inline-start: auto; padding-right: 30px;" matTooltip="Guía Atendida">
+        <mat-icon>help</mat-icon>
+    </button>
+</div>
+
+<div fxLayout="column" fxLayoutGap="10px" style="margin-top: 10px">
+    <div ng2FileDrop [uploader]="uploader" style="position: relative;" class="fileupload-drop-zone">
+        <input type="file" class="expanded-file-uploader" ng2FileSelect multiple [uploader]="uploader" accept=".pdf"/>
+        <span>{{languages.messageUploadFile | translate}}</span>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" class="small-mat-table">
+        <ng-container matColumnDef="nro">
+            <th mat-header-cell *matHeaderCellDef> No. </th>
+            <td mat-cell *matCellDef="let element"> {{ dataSource.data.indexOf(element) + 1 }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombre">
+            <th mat-header-cell *matHeaderCellDef> {{languages.headerNombre | translate}} </th>
+            <td mat-cell *matCellDef="let element"> {{ element.nombre_documento }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="peso">
+            <th mat-header-cell *matHeaderCellDef> {{languages.headerTamanio | translate}} </th>
+            <td mat-cell *matCellDef="let element"> {{ element.size/1024/1024 | number:'.2' }} MB </td>
+        </ng-container>
+
+        <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef> {{languages.headerEstado | translate}} </th>
+            <td mat-cell *matCellDef="let element">
+                <mat-progress-bar *ngIf="element.progress < 100" [value]="element.progress" color="primary"></mat-progress-bar>
+                <mat-icon *ngIf="element.isSuccess">check</mat-icon>
+                <mat-icon *ngIf="element.isCancel" color="accent">cancel</mat-icon>
+                <mat-icon *ngIf="element.isError" color="warn">error</mat-icon>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="accion">
+            <th mat-header-cell *matHeaderCellDef> {{languages.headerAcciones | translate}} </th>
+            <td mat-cell *matCellDef="let element">
+                <div fxLayout="row" fxLayoutGap="5px">
+                    <button id="validar" *ngIf="element.isSuccess" mat-icon-button mat-sm-button color="primary" 
+                        matTooltip="{{languages.validar | translate}}"
+                        (click)="validarDocumento(element)">
+                        <mat-icon>verified</mat-icon>
+                    </button>
+                    <button id="eliminar" mat-icon-button mat-sm-button color="warn" matTooltip="{{languages.eliminar | translate}}"
+                        (click)="quitarDocumento(element)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="total">
+            <td mat-footer-cell *matFooterCellDef colspan="5">
+                <span *ngIf="dataSource.data.length === 0" style="text-align: center;">{{languages.ningunDocumento | translate}}</span>
+                <span *ngIf="dataSource.data.length > 0">Total: {{ dataSource.data.length }}</span>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        <tr mat-footer-row *matFooterRowDef="['total']"></tr>
+    </table>
+
+</div>

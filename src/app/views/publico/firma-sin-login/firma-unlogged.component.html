@@ -1,0 +1,45 @@
+<!--Main-->
+<div *ngIf="cargando" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px" style="padding: 20px">
+    <mat-progress-spinner [mode]="'indeterminate'" [diameter]="20" color="primary"></mat-progress-spinner>
+    <span>{{ mensajeCarga }}</span>
+</div>
+
+<div *ngIf="error" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="5px" style="padding: 20px">
+    <mat-icon style="color: red">report_problem</mat-icon>
+    <span>{{ mensajeError }}</span>
+</div>
+
+<div *ngIf="!cargando && !error && firmados" fxLayoutGap="5px" style="padding: 20px">
+    <div fxLayoutAlign="end center">
+        <img src="../../../../assets/images/pegasus/pegasusN2.png" class="pegasus" alt="Imagen Pegasus" />
+    </div>
+    <div fxLayout="column" fxLayoutAlign="center center">
+        <img src="../../../../assets/images/publico/logo_firmas_exitosas.png" alt="Imagen Firma Exitosa"
+            style="width: 80px">
+        <span>Documentos firmados</span>
+    </div>
+    <descargar-documentos-firma-unlogged [encriptado]="encriptado" [documents]="documents" style="width: 70%">
+    </descargar-documentos-firma-unlogged>
+</div>
+
+<div *ngIf="!cargando && !error && rechazado" fxLayoutGap="5px" style="padding: 20px">
+    <div fxLayoutAlign="end center">
+        <img src="../../../../assets/images/pegasus/pegasusN2.png" class="pegasus" alt="Imagen Pegasus" />
+    </div>
+    <div fxLayout="column" fxLayoutAlign="center center">
+        <img src="../../../../assets/images/publico/logo_notificacion_rechazada.png" alt="Imagen Firma Rechazada"
+            style="width: 80px">
+        <span>La notificación <strong>{{notificacion.codigoNotificacion}} - {{notificacion.titulo}}</strong>, fue rechazada</span>
+    </div>
+</div>
+
+<div *ngIf="!cargando && !error && (firmados || rechazado)" class="footer">
+    <app-footer></app-footer>
+</div>
+
+<firma-unlogged-sin-configuracion *ngIf="!cargando && showChild && !configFirma" [encriptado]="encriptado"
+    [notificacion]="notificacion" [usuario]="usuario" [documents]="documents"
+    (resultadoFirmaEvent)="procesarResultado($event)"></firma-unlogged-sin-configuracion>
+<firma-unlogged-con-configuracion *ngIf="!cargando && showChild && configFirma" [encriptado]="encriptado" 
+    [notificacion]="notificacion" [usuario]="usuario" [documents]="documents" 
+    (resultadoFirmaEvent)="procesarResultado($event)"></firma-unlogged-con-configuracion>

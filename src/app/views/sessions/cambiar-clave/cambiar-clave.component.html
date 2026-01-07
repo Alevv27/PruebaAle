@@ -1,0 +1,104 @@
+<div  class="flex-container">
+    <mat-toolbar color="primary">
+        <h1>{{languages.cambiarClave | translate}}</h1>
+        <span fxFlex></span>
+        <button mat-raised-button *ngIf="!disabledClose" class="close" color="primary" (click)="close()">
+            <mat-icon class="active-icon">close</mat-icon>
+          </button>
+    </mat-toolbar>
+</div>
+<mat-progress-bar *ngIf="progressBar=='indeterminate'" [mode]="progressBar"></mat-progress-bar>
+
+<mat-dialog-content>
+    <div  fxLayout="column" fxLayoutAlign="space-between stretch"  >
+        <form fxFill fxLayout="column"  [formGroup]="formGroup">
+            <div *ngIf="data.antiguaClaveRequerido" fxLayout="row">
+                <mat-form-field fxFill>
+                      <input matInput [type]="verPW? 'text': 'password'" [formControl]="formGroup.controls['antiguaClave']" placeholder="{{languages.anteriorClave | translate}}">
+                      <button  matSuffix mat-icon-button color="primary" (mouseover)="verPW=true" (mouseout)="verPW=false"><mat-icon class="active-icon">visibility</mat-icon></button>
+                </mat-form-field>
+            </div>
+            <div fxFlex>
+            
+                <div fxLayout="column">
+                    <div fxLayout="row">
+                        <mat-form-field fxFill>
+                            <input matInput [type]="verAPW? 'text': 'password'" [formControl]="formGroup.controls['clave']"
+                                placeholder="{{languages.nuevaClave | translate}}">
+                            <button matSuffix mat-icon-button color="primary" (mouseover)="verAPW=true" (mouseout)="verAPW=false">
+                                <mat-icon class="active-icon">visibility</mat-icon>
+                            </button>
+                        </mat-form-field>
+            
+                    </div>
+                </div>
+            
+                <div fxLayout="column">
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneNum')  ? 'text-danger' : 'text-success'">
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneNum')
+                            ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint> Debe tener un numero </mat-hint>
+                    </div>
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneMayus')  ? 'text-danger' : 'text-success'">
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneMayus') ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint>Debe tener una letra Mayuscula </mat-hint>
+                    </div>
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneMinus')  ? 'text-danger' : 'text-success'">
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneMinus') ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint>Debe tener una letra Minuscula </mat-hint>
+                    </div>
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneCharEspe')  ? 'text-danger' : 'text-success'">
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('tieneCharEspe') ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint>Debe tener un caracter Especial </mat-hint>
+                    </div>
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('minlength')  ? 'text-danger' : 'text-success'"> 
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('minlength') ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint> Ser de un minimo de 6 caracteres </mat-hint>
+                    </div>
+                    <div fxLayout="row" class="icon">
+                        <mat-icon [inline]="true"
+                            [ngClass]="formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('maxlength')  ? 'text-danger' : 'text-success'">
+                            {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('maxlength')
+                            ? 'cancel' : 'check_circle' }}</mat-icon>
+                        <mat-hint> Ser de un maximo de 12 caracteres </mat-hint>
+                    </div>
+                </div>
+            </div>
+
+            <div fxFlex>
+                <div fxLayout="column">
+                    <div fxLayout="row">
+                        <mat-form-field fxFill>
+                                <input matInput  [type]="verRPW? 'text': 'password'"  [formControl]="formGroup.controls['repClave']" placeholder="{{languages.repitaClave | translate}}">
+                                <button  matSuffix mat-icon-button color="primary" (mouseover)="verRPW=true" (mouseout)="verRPW=false"><mat-icon class="active-icon">visibility</mat-icon></button>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div fxLayout="column">
+                    <div fxLayout="row" class="icon">
+                        <mat-icon  [inline]="true"  
+                        [ngClass]="formGroup.controls['repClave'].hasError('required') || formGroup.controls['repClave'].hasError('NoPassswordMatch') ? 'text-danger' : 'text-success'" >
+                        {{ formGroup.controls['clave'].hasError('required') || formGroup.controls['clave'].hasError('maxlength') ? 'cancel' : 'check_circle' }}</mat-icon> 
+                        <mat-hint > Coincide con nueva contraseña</mat-hint>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-2" fxLayout="row" fxLayoutAlign="center end" >
+                <button mat-raised-button class="mat-primary" [disabled]="formGroup.invalid" (click)="submit()">{{languages.guardar | translate}}</button>
+                <span fxFlex></span>
+                <button mat-button *ngIf="!disabledCancel" color="warn" type="button" (click)="close()">{{languages.cancelar | translate}}</button>
+            </div>
+        </form>
+    </div>
+</mat-dialog-content>

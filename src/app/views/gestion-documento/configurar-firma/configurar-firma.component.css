@@ -1,0 +1,29 @@
+pdf-viewer {
+  display: block;
+  height: 92vh;
+}
+.toolbar {
+  display: none !important;
+}
+
+.navigation-absolute {
+  position: absolute; 
+  z-index: 3; 
+  margin-top: auto; 
+  margin-bottom: auto; 
+  top: 0px; 
+  bottom: 0px;
+  height: min-content;
+}
+
+.selectedFirmaTarget {
+  border: 2px dashed #3eb15c !important;
+  background-color: #cdf5cd40 !important;
+  color: #3eb15c !important;
+}
+.selectedFirmaUser{
+  background-color: #ffffff67 !important;
+}
+.accent-color{
+  color: #3eb15c !important;
+}

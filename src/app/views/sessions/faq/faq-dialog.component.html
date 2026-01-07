@@ -1,0 +1,27 @@
+<mat-toolbar color="primary" fxLayout="row" fxLayoutGap="10px">
+    <div fxFlex>
+        <h2>Preguntas Frecuentes</h2>
+    </div>
+    <button mat-icon-button color="white" (click)="matDialogRef.close()">
+        <mat-icon>close</mat-icon>
+    </button>
+</mat-toolbar>
+
+<mat-dialog-content fxLayout="column">
+    <div fxLayout="column" class="dialog-content-container">
+        <mat-accordion>
+            <mat-expansion-panel *ngFor="let pregunta of preguntas">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <strong class="faq-title">{{ preguntas.indexOf(pregunta) + 1 }}. {{ pregunta.pregunta }}</strong>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <p *ngFor="let r of pregunta.respuesta">{{ r }}</p>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+
+</mat-dialog-actions>

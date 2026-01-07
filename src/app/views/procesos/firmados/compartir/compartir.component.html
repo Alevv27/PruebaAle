@@ -1,0 +1,75 @@
+<mat-dialog-title>
+    <mat-toolbar color="primary" fxLayout="row">
+        <div fxFlex>
+            <h1>{{languages.enviarDocumento | translate}}</h1>
+        </div>
+        <button mat-icon-button color="white" (click)="close()">
+            <mat-icon class="active-icon">close</mat-icon>
+        </button>
+    </mat-toolbar>    
+</mat-dialog-title>
+ 
+<mat-dialog-content>
+    <form [formGroup]="itemForm" style="padding: 5px 0px;">
+    <div fxLayout="column"  fxLayoutGap="5px">
+        <strong>Nombre de documento</strong>
+        <div  fxLayout="row" *ngFor="let doc of listaDocumentos">
+            <mat-checkbox [checked]="isPortalFirmas" [disabled]="isPortalFirmas" color="primary" (click)="addCodigoDocumento(doc.cod_documento)">{{doc?.nombre_documento}}</mat-checkbox>
+        </div>
+        
+        <div fxLayout="row">
+            <div fxFlex>
+                <mat-form-field style="width: 100%">
+                    <mat-label>Correos:</mat-label>
+
+                    <mat-chip-list #chipList aria-label="list-emails">
+                      <mat-chip *ngFor="let correo of correosDocumentos.correos" 
+                               [removable]="removable" 
+                               (removed)="removeCorreo(correo)">
+                               {{correo}}
+                        <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+                      </mat-chip>
+
+                      <input [matChipInputFor]="chipList"
+                             [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                             [matChipInputAddOnBlur]="addOnBlur"
+                             formControlName="correos"
+                             (matChipInputTokenEnd)="addCorreo($event)">
+                    </mat-chip-list>
+                </mat-form-field>
+            </div>
+            
+        </div>
+
+        <div fxLayout="row">
+            <div fxFlex>
+                <mat-form-field fxFlex>
+                    <mat-label> Mensaje (opcional):</mat-label>
+                    <textarea matInput
+                            formControlName="mensaje"
+                            maxlength="{{maxChar}}"
+                            rows="3">
+                    </textarea>
+                    <mat-hint *ngIf="itemForm.value.mensaje.length!=0">{{itemForm.value.mensaje.length}}/{{maxChar}}</mat-hint>
+     
+                </mat-form-field>
+            </div>
+        </div>
+    
+       
+  
+
+    </div>
+
+   
+  
+</form>
+</mat-dialog-content>
+
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="space-between center">
+        
+    <button fxFlex="20" mat-raised-button color="primary" (click)="enviarCompartir()" style="margin-right: 50dp;">Enviar</button>
+    <button fxFlex="20" mat-raised-button color="primary" (click)="cancelar()">Cancelar</button>
+
+</mat-dialog-actions>
+    

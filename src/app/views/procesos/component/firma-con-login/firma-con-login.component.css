@@ -1,0 +1,84 @@
+
+#canvas_container{
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+  }
+  
+  .estiloRectanguloFirma_{
+    position: absolute;
+    border: 1px solid black;
+    border-style: dashed;
+    justify-content: center;
+    align-items: center;
+    cursor: auto;
+  }
+  
+  .document-info-container {
+    background-color: #ebebeb;
+  }
+  
+  .document-header-container {
+    background-color: rgba(204, 204, 204, 0.37);
+    border: 1px solid rgb(204, 204, 204);
+  }
+  
+  .selected-document-header-container {
+    font-weight: bolder;
+  }
+  
+  .selected-document-header-container .document-header-icon {
+    color: blue;
+  }
+  
+  .user-header-container {
+    background-color: rgba(204, 204, 204, 0.37);
+    border: 1px solid rgb(204, 204, 204);
+  }
+  
+  .custom-scrollable {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  .custom-scrollable::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  .custom-scrollable::-webkit-scrollbar-track {
+    background: #b8b8b8c7;
+  }
+  
+  .custom-scrollable::-webkit-scrollbar-thumb {
+    background: #555555c7; 
+  }
+  
+  .custom-scrollable::-webkit-scrollbar-thumb:hover {
+    background: #41414185;
+     
+  }
+  
+  .navigation-absolute {
+    position: absolute; 
+    z-index: 3; 
+    margin-top: auto; 
+    margin-bottom: auto; 
+    top: 0px; 
+    bottom: 0px;
+    height: min-content;
+  }
+
+  .selectedFirmaTarget {
+    border: 2px dashed #045fb4 !important;
+    background-color: #045fb440 !important;
+    color: #045fb4 !important;
+  }
+
+  .selectedFirmaInfo {
+    background: linear-gradient(90deg, rgba(235,235,235,1) 0%, rgb(74 82 75 / 42%) 88%) !important;
+  }
+
+  .selectedFirmaInfo .firmaLabel {
+    font-weight: bolder;
+  }

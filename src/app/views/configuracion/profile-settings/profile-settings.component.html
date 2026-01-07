@@ -1,0 +1,124 @@
+<mat-card class="p-0">
+  <mat-tab-group>
+
+    <mat-tab label="{{languages.datosGenerales | translate}}">
+      <mat-card-content class="mt-1">
+        <form [formGroup]="itemForm" *ngIf="this.itemForm" (ngSubmit)="submit()">
+          <mat-form-field class="full-width">
+            <input matInput name="documentoIdentidad" placeholder="{{languages.documentoIdentidad | translate}}"
+              [formControl]="itemForm.controls['docId']" value="">
+          </mat-form-field>
+          <mat-form-field class="full-width">
+            <input matInput name="nombre" placeholder="{{languages.headerNombre | translate}}"
+              [formControl]="itemForm.controls['nombres']" value="">
+          </mat-form-field>
+          <mat-form-field class="full-width">
+            <input matInput name="apellido" [formControl]="itemForm.controls['apellidos']"
+              placeholder="{{languages.headerApellidos | translate}}" value="">
+          </mat-form-field>
+          <mat-form-field class="full-width">
+            <input matInput name="correo" placeholder="{{languages.correoElectronico | translate}}"
+              [formControl]="itemForm.controls['correo']" value="">
+          </mat-form-field>
+          <mat-form-field class="full-width">
+            <input matInput name="telefono" placeholder="{{languages.headerTelefono | translate}}"
+              [formControl]="itemForm.controls['telefono']" value="">
+          </mat-form-field>
+
+
+          <button mat-raised-button color="primary">{{languages.guardar | translate}}</button>
+        </form>
+      </mat-card-content>
+    </mat-tab>
+
+    <!--
+    <mat-tab label="{{languages.cargarImagen | translate}}">
+
+      <mat-tab label="Estilos de firma">
+        <mat-card-content class="card-content-custom" fxLayout="column">
+          <mat-form-field>
+            <input matInput name="texto-firma" placeholder="Texto de firma" [(ngModel)]="textoFirma">
+          </mat-form-field>
+
+          <div *ngIf="test && imagenFimaSource">
+            <img style="border: 1px black solid;" [src]="imagenFimaSource" alt="Imagen de firma">
+          </div>
+
+          <div *ngIf="textoFirma && textoFirma.length > 0">
+            <div *ngFor="let estilo of estilos">
+              <mat-toolbar color="primary" fxLayout="row" style="font-size: 15px; height: 40px;">
+                <span fxFlex>{{ estilos.indexOf(estilo) + 1 }} - {{ estilo.fontFamily }}</span>
+                <button mat-icon-button color="white" matTooltip="Elegir" (click)="elegirEstiloFirma(estilo)">
+                  <mat-icon>done_outline</mat-icon>
+                </button>
+              </mat-toolbar>
+
+              <div fxLayout="row" fxLayoutAlign="start center" [style.padding-top.px]="estilo.padding"
+                [style.padding-bottom.px]="estilo.padding" style="padding-left: 5px; overflow-x: auto;">
+                <div [id]="estilo.fontFamily + '-' + estilos.indexOf(estilo)">
+                  <span [style.font-family]="estilo.fontFamily" [style.font-size.px]="estilo.fontSizePx">{{ textoFirma
+                    }}</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-tab>
+    
+    <mat-tab label="Cargar Imagen" *ngIf="firmante">
+      <mat-card-content class="card-content-custom">
+        <div fxLayout="column" fxLayoutGap="10px">
+          <div fxLayout="column" fxLayoutGap="5px">
+            <div>
+              <input type="file" [(ngModel)]="imagenFirma" 
+              (change)="seleccionarFile($event.target.files)" accept=".png, .jpg">
+            </div>
+  
+            <div fxFlex fxLayout="row">
+              <div *ngIf="!firmaImagenUrl" fxLayoutAlign="center center" class="space-firm">
+                <span>Imagen de firma</span>
+              </div>
+              <img *ngIf="firmaImagenUrl" class="imagen-firma" [src]="firmaImagenUrl" alt="Imagen de firma">
+            </div>
+          </div>
+  
+          <div fxLayout="row" fxLayoutGap="10px">
+            <button mat-flat-button color="primary" (click)="guardarFileFirma()">Guardar</button>
+            <button mat-button color="warn" (click)="eliminarImgenFirma()">Eliminar imagen</button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-tab>
+
+    <mat-tab label="Dibujar Firma" *ngIf="firmante">
+      <mat-card-content class="card-content-custom">
+        <div fxLayout="column" fxLayoutGap="10px">
+          <div fxLayout="row" fxLayout.xs="column">
+            <signature-pad #signatureCanvas  class="signature" [options]="signaturePadOptions" (onBeginEvent)="drawStart()"
+              (onEndEvent)="drawComplete()"></signature-pad>
+            <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="start stretch" fxLayoutGap="5px">
+              <mat-slider color="primary" matTooltip="Grosor" 
+                [(ngModel)]="sliderValue" 
+                [vertical]="!horizontalSlider"
+                (change)="cambiarGrosor()"></mat-slider>
+              <div fxLayout="column" fxLayout.xs="row" fxLayoutGap="5px">
+                <button mat-mini-fab *ngFor="let color of coloresFirma" 
+                  [style.background-color]="color.valor"
+                  (click)="elegirColor(color)" 
+                  style="width: 25px; height: 25px;"></button>
+              </div>
+            </div>
+          </div>
+  
+          <div fxLayout="row" fxLayoutGap="10px">
+            <button mat-raised-button color="primary" (click)="guardarSignnet()">Guardar</button>
+            <button mat-button color="warn" (click)="signaturePad.clear()">Limpiar</button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-tab>
+  -->
+
+  </mat-tab-group>
+</mat-card>

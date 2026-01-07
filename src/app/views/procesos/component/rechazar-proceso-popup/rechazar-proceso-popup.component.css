@@ -1,0 +1,54 @@
+@media (max-width: 450.98px) {
+
+    .mat-dialog-title {
+        font-size: 72%;
+    }
+    #mat-dialog-title-0{
+        font-size: 72%; 
+    }
+
+    .titulo .texto-header {
+        font-size: 72%;
+    }
+
+    .mat-toolbar .h1 {
+        font-size: 72%;
+    }
+
+    ._ngcontent-ggu-c380{
+        font-size: 72%;
+    }
+
+
+}
+
+
+
+
+
+@media (min-width: 451px) and (max-width: 575.98px) {
+
+    /*   .buscar{
+      min-width: 34%;
+    } */
+    .titulo {
+        margin-left: -4%;
+        margin-top: -4%;
+        width: 108%;
+    }
+
+}
+
+
+@media (min-width: 576px) and (max-width: 1500px) {
+
+    /*   .buscar{
+      min-width: 100%;
+    } */
+    .titulo {
+        margin-left: -4%;
+        margin-top: -4%;
+        width: 108%;
+    }
+
+}

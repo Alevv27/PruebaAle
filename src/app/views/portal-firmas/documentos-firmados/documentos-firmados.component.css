@@ -1,0 +1,80 @@
+table {
+    width: 100%;
+  }
+  
+  
+  ::ng-deep.dialog-ver-documento {
+    overflow: hidden;
+  
+  }
+  
+  
+  
+  @media only screen and  (max-width: 450.98px) {
+  
+    /*   .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell .checbox{
+      min-width: 400px;
+    }
+   */
+  
+   /* .ngx-datatable-column.codigo{
+      min-width: 10px;
+    }
+    .buscar{
+      min-width: 100%;
+    }
+    .btnBuscar{
+      min-width: 33%;
+    }
+    .fechaFin{
+      min-width: 33%;
+    }
+    .fechaFin{
+      min-width: 33%;
+    } */
+  
+    .btnBuscar{
+      min-width: 10%;
+      font-size: 55%;
+    }
+  }
+  
+  .datatable-header-cell{
+    min-width: 10px;
+  }
+  
+  /* .datatable-scroll{
+    width: unset!important;
+  } */
+  
+  /* .ngx-datatable.scroll-horizontal .datatable-body {
+    overflow-y: scroll !important;
+  }
+   */
+  @media only screen and  (min-width: 451px) and (max-width: 850.98px) {
+  /*   .buscar{
+      min-width: 34%;
+    } */
+  }
+  
+  
+  @media only screen and  (min-width: 576px) and (max-width: 1500px) {
+  /*   .buscar{
+      min-width: 100%;
+    } */
+  }
+  
+  /* .datatable-body-cell.sort-active.ng-star-inserted{
+    font-size: 10px;
+  } */
+  /* .custom-datatable.ngx-datatable.material .datatable-header .datatable-header-cell {
+    font-size: 8px !important;
+  } */
+  
+  /* .cell-font-size {
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    padding: 0.3rem !important;
+  } */
+  
+  

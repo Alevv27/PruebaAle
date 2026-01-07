@@ -1,0 +1,123 @@
+$mat-primary: map-get($material-colors, red);
+$mat-accent: map-get($material-colors, amber);
+
+$egret-primary: mat-palette($mat-primary);
+$egret-accent:  mat-palette($mat-accent);
+
+$primary-color: map-get($mat-primary, 500);
+$accent-color: map-get($mat-accent, 500);
+$warn-color: #f44336;
+
+$egret-theme: mat-light-theme($egret-primary, $egret-accent);
+
+$primary-dark: darken($primary-color, 40%);
+
+// Clase que personaliza el tema
+.egret-red {
+    @include angular-material-theme($egret-theme);
+
+    .mat-bg-primary,
+    .topbar:not(.topbar-white),
+    .chats-wrap .conversations-hold .single-conversation.me .conversation-msg,
+    .ngx-datatable .datatable-footer .datatable-pager .pager .pages.active a,
+    .fileupload-drop-zone.dz-file-over,
+    .toolbar-avatar.online > .status-dot,
+    .cal-open-day-events,
+    div.hopscotch-bubble {
+        background: $primary-color !important;
+        color: white !important;
+    }
+    .mat-color-primary,
+    .list-item-active,
+    .sidenav-hold .sidenav li.open a .mat-icon:not(.menu-caret),
+    .sidenav-hold .sidenav li.open > div > a > span:not(.menuitem-badge),
+    .sidenav-hold .sidenav li.open > a > span {
+        color: $primary-color;
+    }
+    .sidebar-panel .mat-nav-list .mat-list-item {
+        color: rgba(0, 0, 0, 0.94)
+    }
+    .topnav ul.menu > li > div.open > a,
+    .topnav ul.menu > li > div.open > div,
+    .sidebar-panel .sidebar-list-item.open > .mat-list-item-content > .sub-menu,
+    .sidenav-hold .sidenav li.open a .mat-icon:not(.menu-caret),
+    .list-item-active {
+        border-color: $primary-color !important;
+    }
+    .sidebar-compact ul.submenu,
+    .default-bg {
+        background: white !important;
+    }
+    .default-light-bg {
+      background: white !important;
+    }
+    .topbar-white {
+        background: #ffffff;
+        .search-bar .top-search-form {
+            box-shadow: inset 0 0 2px 2px rgba(136, 136, 136, 0.2);
+        }
+    }
+
+    .mat-bg-accent,
+    div.hopscotch-bubble .hopscotch-bubble-number,
+    div.hopscotch-bubble .hopscotch-nav-button.next:hover,
+    div.hopscotch-bubble .hopscotch-nav-button.next {
+        background-color: $accent-color;
+        color: black;
+    }
+    .mat-bg-warn {
+        background-color: $warn-color;
+        color: white;
+    }
+    .mat-color-accent,
+    .fill-color-accent {
+        color: $accent-color;
+    }
+    .mat-color-warn,
+    .fill-color-warn {
+        color: $warn-color;
+    }
+    .mat-color-default {
+        color: rgba(0, 0, 0, 0.87);
+    }
+    .main-footer {
+        background-color: $primary-color;
+        color: white;
+    }
+    .navigation-hold {
+        background-color: $primary-color;
+
+        a,
+        .sidenav-hold .sidenav li.open a .mat-icon:not(.menu-caret),
+        .sidenav li.open > div > a > span:not(.menuitem-badge),
+        .sidenav li.open > a > span,
+        .icon-menu .mat-raised-button,
+        .app-user .app-user-name,
+        .branding .app-logo-text {
+            color: white;
+        }
+        a:hover {
+            background: rgba($primary-dark, .2) !important;
+        }
+        .app-user .app-user-photo,
+        .sidenav-hold .sidenav li.open a .mat-icon:not(.menu-caret) {
+            border-color: white;
+        }
+        .icon-menu .mat-raised-button,
+        .branding {
+            background-color: $primary-color;
+        }
+        .sidebar-compact-switch {
+            border: 1px solid white;
+        }
+        .sidebar-compact-switch span {
+            background-color: white
+        }
+        li.open {
+          > a {
+            background: rgba($primary-dark, .2) !important;
+          }
+        }
+    }
+
+}

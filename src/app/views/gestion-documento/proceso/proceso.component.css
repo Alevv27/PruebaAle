@@ -1,0 +1,78 @@
+table {
+    width: 100%;
+  }
+
+.sector{
+  font-size: 130%;
+  font-weight: 900;
+}
+
+.upload_file_container{
+  width:32px;
+  height:32px;
+  position:relative;
+  background-image: url("../../../../assets/images/iconos/add-file.png");
+}
+
+.upload_file_container input{
+  width:32px;
+  height:32px;
+  position:absolute;
+  left:0;
+  top:0;
+  cursor:pointer;
+}
+
+.custom-file-input + label {
+  color: white;
+}
+
+.custom-file-input::-webkit-file-upload-button {
+  visibility: hidden;
+}
+
+.custom-file-input::before {
+  content: '';
+  display: inline-block;
+  background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+  outline: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.custom-file-input:active {
+  outline: 0;
+}
+
+.custom-file-input:focus {
+  outline: 0px;
+}
+
+.pogreesDocument {
+  font-size: 10px;
+}
+
+.expanded-file-uploader {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  height: 100%; 
+  width: 100%;
+  cursor: pointer;
+  font-size: 0px;
+}
+
+.expanded-file-uploader::-webkit-file-upload-button {
+  visibility: hidden;
+}
+
+.expanded-file-uploader::before {
+  content: '';
+  display: inline-block;
+  background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+  outline: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.searchTerm {
+    width: 100%;
+    border: 3px solid #00B4CC;
+    border-right: none;
+    padding: 5px;
+    height: 20px;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    color: #9DBFAF;
+}
+
+.test-class-ngx div datatable-header .datatable-header-cell datatable-header-cell .datatable-header-cell-template-wrap span span {
+  font-size: 10px;
+  background-color: greenyellow;
+}
+
+.test-class-ngx .datatable-header-inner {
+  background-color: hotpink !important;
+}
+
+.ngx-datatable-column.accion{
+  min-width: 100px;
+}

@@ -1,0 +1,45 @@
+.signature-pad {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.signature {
+    border: 1px dashed gray !important;
+}
+
+.card-content-custom {
+    margin-bottom: 0px; 
+    padding-top: 15px !important;
+}
+
+.space-firm {
+    border: 1px dashed grey;
+    background-color: #e4e4e4;
+    min-height: 100px;
+    min-width: 200px;
+    padding: 0px 20px;
+}
+
+.imagen-firma {
+    border: 1px dashed gray;
+    max-height: 100px;
+    max-width: 200px;
+}
+
+.custom-toolbar {
+    height: 17px;
+    border-radius: 5px 5px 0px 0px;
+}
+
+.custom-toolbar > span {
+    font-size: 10px;
+}
+
+.deslizable {
+    height: 40px;
+    background-image: url("../../../../../assets/images/backgrounds/picthai-free-vector60-9-01.jpg");
+    background-repeat: repeat;
+}
